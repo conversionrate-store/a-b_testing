@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const V = `.vvdl-hidden {
+  const W = `.vvdl-hidden {
   display: none !important;
 }
 
@@ -358,51 +358,51 @@
     display: table;
   }
 }
-`, c = (n, e, t, i = "") => {
+`, p = (n, e, t, i = "") => {
     window.dataLayer = window.dataLayer || [], window.dataLayer.push({
       event: "event-to-ga4",
       event_name: n,
       event_desc: e,
       event_type: t,
       event_loc: i
-    }), f(`Event: ${n} | ${e} | ${t} | ${i}`, "success");
-  }, H = (n) => new Promise((e) => {
+    }), m(`Event: ${n} | ${e} | ${t} | ${i}`, "success");
+  }, Y = (n) => new Promise((e) => {
     const t = document.querySelector(n);
     t && e(t);
     const i = new MutationObserver(() => {
-      const s = document.querySelector(n);
-      s && (e(s), i.disconnect());
+      const r = document.querySelector(n);
+      r && (e(r), i.disconnect());
     });
     i.observe(document, {
       childList: !0,
       subtree: !0
     });
-  }), j = ({ name: n, dev: e }) => {
+  }), Z = ({ name: n, dev: e }) => {
     const t = n.toLowerCase().replace(/\s/g, "_");
-    c(`${t}_started`, `Experiment ${n} started`, "other", t), console.log(
+    p(`${t}_started`, `Experiment ${n} started`, "other", t), console.log(
       `%c EXP: ${n} (DEV: ${e})`,
       "background: #3498eb; color: #fccf3a; font-size: 20px; font-weight: bold;"
     );
-  }, W = (n, e, t, i, s = 1e3, o = 0.5) => {
-    let a, r;
+  }, J = (n, e, t, i, r = 1e3, s = 0.5) => {
+    let a, o;
     if (a = new IntersectionObserver(
-      function(d) {
-        d[0].isIntersecting === !0 ? r = setTimeout(() => {
-          c(
+      function(l) {
+        l[0].isIntersecting === !0 ? o = setTimeout(() => {
+          p(
             e,
-            d[0].target.dataset.visible || i,
+            l[0].target.dataset.visible || i,
             "view",
             t
           ), a.disconnect();
-        }, s) : (f("Element is not fully visible", "warn"), clearTimeout(r));
+        }, r) : (m("Element is not fully visible", "warn"), clearTimeout(o));
       },
-      { threshold: [o] }
+      { threshold: [s] }
     ), typeof n == "string") {
-      const d = document.querySelector(n);
-      d && a.observe(d);
+      const l = document.querySelector(n);
+      l && a.observe(l);
     } else
       a.observe(n);
-  }, f = (n, e = "info") => {
+  }, m = (n, e = "info") => {
     let t;
     switch (e) {
       case "info":
@@ -419,41 +419,41 @@
         break;
     }
     console.log(`%c>>> ${n}`, `${t} font-size: 16px; font-weight: 600`);
-  }, k = "vvsc_zip_guess", Y = "https://ipwho.is/", Z = async (n = 4e3) => {
+  }, T = "vvsc_zip_guess", K = "https://ipwho.is/", G = async (n = 4e3) => {
     try {
-      const e = sessionStorage.getItem(k);
+      const e = sessionStorage.getItem(T);
       if (e) return JSON.parse(e);
     } catch {
     }
     try {
-      const e = new AbortController(), t = setTimeout(() => e.abort(), n), i = await fetch(Y, { signal: e.signal });
+      const e = new AbortController(), t = setTimeout(() => e.abort(), n), i = await fetch(K, { signal: e.signal });
       if (clearTimeout(t), !i.ok) return null;
-      const s = await i.json();
-      if (!(s != null && s.success)) return null;
-      const o = String(s.country_code || ""), a = String(s.postal || "").trim();
-      if (o !== "US" || !/^\d{5}$/.test(a)) return null;
-      const r = { zip: a, countryCode: o };
+      const r = await i.json();
+      if (!(r != null && r.success)) return null;
+      const s = String(r.country_code || ""), a = String(r.postal || "").trim();
+      if (s !== "US" || !/^\d{5}$/.test(a)) return null;
+      const o = { zip: a, countryCode: s };
       try {
-        sessionStorage.setItem(k, JSON.stringify(r));
+        sessionStorage.setItem(T, JSON.stringify(o));
       } catch {
       }
-      return r;
+      return o;
     } catch {
-      return f("Vinevida slide cart: IP geolocation unavailable, skipping shipping estimate", "warn"), null;
+      return m("Vinevida slide cart: IP geolocation unavailable, skipping shipping estimate", "warn"), null;
     }
-  }, y = /* @__PURE__ */ new Map(), J = async (n, e = 4e3) => {
+  }, y = /* @__PURE__ */ new Map(), X = async (n, e = 4e3) => {
     var t;
     if (y.has(n)) return y.get(n) ?? null;
     try {
-      const i = new AbortController(), s = setTimeout(() => i.abort(), e), o = await fetch(`https://api.zippopotam.us/us/${n}`, { signal: i.signal });
-      if (clearTimeout(s), !o.ok)
+      const i = new AbortController(), r = setTimeout(() => i.abort(), e), s = await fetch(`https://api.zippopotam.us/us/${n}`, { signal: i.signal });
+      if (clearTimeout(r), !s.ok)
         return y.set(n, null), null;
-      const a = await o.json(), r = (t = a == null ? void 0 : a.places) == null ? void 0 : t[0], d = r == null ? void 0 : r["place name"], p = r == null ? void 0 : r["state abbreviation"], h = d && p ? { city: d, state: p } : null;
-      return y.set(n, h), h;
+      const a = await s.json(), o = (t = a == null ? void 0 : a.places) == null ? void 0 : t[0], l = o == null ? void 0 : o["place name"], d = o == null ? void 0 : o["state abbreviation"], v = l && d ? { city: l, state: d } : null;
+      return y.set(n, v), v;
     } catch {
       return null;
     }
-  }, _ = 1e4, K = "/policies/refund-policy", T = 12, E = 0, G = "America/New_York", B = 2, X = [
+  }, E = 1e4, B = "/policies/refund-policy", M = 12, $ = 0, Q = "America/New_York", ee = 2, te = [
     "2026-11-26",
     // Thanksgiving
     "2026-12-25",
@@ -470,7 +470,7 @@
     // Thanksgiving
     "2027-12-24"
     // Christmas (observed)
-  ], Q = [
+  ], ne = [
     "AL",
     "AZ",
     "AR",
@@ -573,13 +573,13 @@
     WI: "Wisconsin",
     WY: "Wyoming",
     PR: "Puerto Rico"
-  }, ee = { "Washington DC": "DC" }, M = (n) => ee[n] ?? Object.keys(x).find((e) => x[e] === n) ?? "", te = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M19.4641 4.25636C19.4641 4.00263 19.3108 3.77401 19.0761 3.67757L10.2384 0.0469287C10.086 -0.0156429 9.91519 -0.0156429 9.76283 0.0469287L0.925053 3.67757C0.690371 3.77397 0.537109 4.00263 0.537109 4.25636V15.7436C0.537109 15.9974 0.690332 16.226 0.925053 16.3224L9.76283 19.9531C9.91354 20.015 10.083 20.0163 10.2376 19.953C10.2451 19.9505 9.91053 20.0878 19.0761 16.3224C19.3109 16.226 19.4641 15.9974 19.4641 15.7436V4.25636ZM10.0006 7.26316L6.74421 5.92541L13.7816 2.85546L17.2558 4.28268L10.0006 7.26316ZM1.78854 5.24248L4.59805 6.39666V9.65288C4.59805 9.99844 4.87821 10.2786 5.22376 10.2786C5.56931 10.2786 5.84948 9.99844 5.84948 9.65288V6.91076L9.37488 8.35902V18.4408L1.78854 15.3242V5.24248ZM10.0006 1.30215L12.1697 2.19325L5.13233 5.26321L2.74542 4.28264L10.0006 1.30215ZM10.6263 8.35902L18.2127 5.24248V15.3242L10.6263 18.4408V8.35902Z" fill="currentColor"/></svg>', ne = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M19.6004 10.0004C19.6004 15.2938 15.2938 19.6004 10.0004 19.6004C4.70699 19.6004 0.400391 15.2938 0.400391 10.0004C0.400391 9.66879 0.668791 9.40039 1.00039 9.40039C1.33199 9.40039 1.60039 9.66879 1.60039 10.0004C1.60039 14.6322 5.36859 18.4004 10.0004 18.4004C14.6322 18.4004 18.4004 14.6322 18.4004 10.0004C18.4004 5.36859 14.6322 1.60039 10.0004 1.60039C7.76779 1.60039 5.69519 2.46819 4.13599 4.00039H6.40039C6.73199 4.00039 7.00039 4.26879 7.00039 4.60039C7.00039 4.93199 6.73199 5.20039 6.40039 5.20039H2.80039C2.46879 5.20039 2.20039 4.93199 2.20039 4.60039V1.00039C2.20039 0.668791 2.46879 0.400391 2.80039 0.400391C3.13199 0.400391 3.40039 0.668791 3.40039 1.00039V3.04719C5.17059 1.35759 7.49659 0.400391 10.0004 0.400391C15.2938 0.400391 19.6004 4.70699 19.6004 10.0004ZM15.4004 7.60039V13.0004C15.4004 13.2506 15.2452 13.4744 15.0114 13.5624L10.2114 15.3624C10.1434 15.3876 10.0718 15.4004 10.0004 15.4004C9.92899 15.4004 9.85739 15.3876 9.78939 15.3624L4.98939 13.5624C4.75559 13.4744 4.60039 13.2506 4.60039 13.0004V7.60039C4.60039 7.35019 4.75559 7.12639 4.98939 7.03839L9.78939 5.23839C9.92539 5.18799 10.0754 5.18799 10.2112 5.23839L15.0112 7.03839C15.2452 7.12639 15.4004 7.35019 15.4004 7.60039ZM6.90899 7.60039L10.0004 8.75939L13.0918 7.60039L10.0004 6.44139L6.90899 7.60039ZM5.80039 12.5844L9.40039 13.9344V9.81639L5.80039 8.46639V12.5844ZM14.2004 12.5844V8.46639L10.6004 9.81639V13.9344L14.2004 12.5844Z" fill="currentColor"/></svg>', N = '<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>', ie = () => (
+  }, ie = { "Washington DC": "DC" }, N = (n) => ie[n] ?? Object.keys(x).find((e) => x[e] === n) ?? "", re = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M19.4641 4.25636C19.4641 4.00263 19.3108 3.77401 19.0761 3.67757L10.2384 0.0469287C10.086 -0.0156429 9.91519 -0.0156429 9.76283 0.0469287L0.925053 3.67757C0.690371 3.77397 0.537109 4.00263 0.537109 4.25636V15.7436C0.537109 15.9974 0.690332 16.226 0.925053 16.3224L9.76283 19.9531C9.91354 20.015 10.083 20.0163 10.2376 19.953C10.2451 19.9505 9.91053 20.0878 19.0761 16.3224C19.3109 16.226 19.4641 15.9974 19.4641 15.7436V4.25636ZM10.0006 7.26316L6.74421 5.92541L13.7816 2.85546L17.2558 4.28268L10.0006 7.26316ZM1.78854 5.24248L4.59805 6.39666V9.65288C4.59805 9.99844 4.87821 10.2786 5.22376 10.2786C5.56931 10.2786 5.84948 9.99844 5.84948 9.65288V6.91076L9.37488 8.35902V18.4408L1.78854 15.3242V5.24248ZM10.0006 1.30215L12.1697 2.19325L5.13233 5.26321L2.74542 4.28264L10.0006 1.30215ZM10.6263 8.35902L18.2127 5.24248V15.3242L10.6263 18.4408V8.35902Z" fill="currentColor"/></svg>', oe = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M19.6004 10.0004C19.6004 15.2938 15.2938 19.6004 10.0004 19.6004C4.70699 19.6004 0.400391 15.2938 0.400391 10.0004C0.400391 9.66879 0.668791 9.40039 1.00039 9.40039C1.33199 9.40039 1.60039 9.66879 1.60039 10.0004C1.60039 14.6322 5.36859 18.4004 10.0004 18.4004C14.6322 18.4004 18.4004 14.6322 18.4004 10.0004C18.4004 5.36859 14.6322 1.60039 10.0004 1.60039C7.76779 1.60039 5.69519 2.46819 4.13599 4.00039H6.40039C6.73199 4.00039 7.00039 4.26879 7.00039 4.60039C7.00039 4.93199 6.73199 5.20039 6.40039 5.20039H2.80039C2.46879 5.20039 2.20039 4.93199 2.20039 4.60039V1.00039C2.20039 0.668791 2.46879 0.400391 2.80039 0.400391C3.13199 0.400391 3.40039 0.668791 3.40039 1.00039V3.04719C5.17059 1.35759 7.49659 0.400391 10.0004 0.400391C15.2938 0.400391 19.6004 4.70699 19.6004 10.0004ZM15.4004 7.60039V13.0004C15.4004 13.2506 15.2452 13.4744 15.0114 13.5624L10.2114 15.3624C10.1434 15.3876 10.0718 15.4004 10.0004 15.4004C9.92899 15.4004 9.85739 15.3876 9.78939 15.3624L4.98939 13.5624C4.75559 13.4744 4.60039 13.2506 4.60039 13.0004V7.60039C4.60039 7.35019 4.75559 7.12639 4.98939 7.03839L9.78939 5.23839C9.92539 5.18799 10.0754 5.18799 10.2112 5.23839L15.0112 7.03839C15.2452 7.12639 15.4004 7.35019 15.4004 7.60039ZM6.90899 7.60039L10.0004 8.75939L13.0918 7.60039L10.0004 6.44139L6.90899 7.60039ZM5.80039 12.5844L9.40039 13.9344V9.81639L5.80039 8.46639V12.5844ZM14.2004 12.5844V8.46639L10.6004 9.81639V13.9344L14.2004 12.5844Z" fill="currentColor"/></svg>', D = '<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>', se = () => (
     /* html */
     `
   <div class="vvdl" data-state="view">
     <div class="vvdl-delivery">
       <div class="vvdl-head">
-        <span class="vvdl-icon">${te}</span>
+        <span class="vvdl-icon">${re}</span>
         <span class="vvdl-to vvdl-view-only">Delivery to <b class="vvdl-place"></b></span>
         <span class="vvdl-to vvdl-edit-only">Delivery to:</span>
         <button type="button" class="vvdl-change vvdl-view-only">Change</button>
@@ -597,12 +597,12 @@
         <label class="vvdl-field vvdl-field--select">
           <span class="vvdl-label">Country</span>
           <select data-field="country" class="vvdl-input"></select>
-          <span class="vvdl-chevron">${N}</span>
+          <span class="vvdl-chevron">${D}</span>
         </label>
         <label class="vvdl-field vvdl-field--select vvdl-field--province">
           <span class="vvdl-label">Province</span>
           <select data-field="province" class="vvdl-input"></select>
-          <span class="vvdl-chevron">${N}</span>
+          <span class="vvdl-chevron">${D}</span>
         </label>
         <div class="vvdl-zip-row">
           <label class="vvdl-field vvdl-field--zip">
@@ -618,14 +618,14 @@
     <div class="vvdl-sep"></div>
 
     <div class="vvdl-returns">
-      <span class="vvdl-icon">${ne}</span>
-      <p><b>30-day returns</b> on unopened items<span class="vvdl-dot"> · </span><a class="vvdl-policy" href="${K}" target="_blank" rel="noopener">Return policy</a></p>
+      <span class="vvdl-icon">${oe}</span>
+      <p><b>30-day returns</b> on unopened items<span class="vvdl-dot"> · </span><a class="vvdl-policy" href="${B}" target="_blank" rel="noopener">Return policy</a></p>
     </div>
   </div>
 `
-  ), w = (n) => `$${(n / 100).toFixed(2)}`, se = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], oe = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], $ = (n) => {
+  ), w = (n) => `$${(n / 100).toFixed(2)}`, ae = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], le = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], O = (n) => {
     const e = new Intl.DateTimeFormat("en-US", {
-      timeZone: G,
+      timeZone: Q,
       hourCycle: "h23",
       year: "numeric",
       month: "numeric",
@@ -634,106 +634,122 @@
       minute: "numeric",
       second: "numeric"
     }).formatToParts(n), t = (i) => {
-      var s;
-      return Number(((s = e.find((o) => o.type === i)) == null ? void 0 : s.value) ?? 0);
+      var r;
+      return Number(((r = e.find((s) => s.type === i)) == null ? void 0 : r.value) ?? 0);
     };
     return { y: t("year"), m: t("month"), d: t("day"), h: t("hour"), min: t("minute"), s: t("second") };
-  }, b = ({ y: n, m: e, d: t }) => new Date(Date.UTC(n, e - 1, t)), re = (n) => ({ y: n.getUTCFullYear(), m: n.getUTCMonth() + 1, d: n.getUTCDate() }), C = (n, e) => {
+  }, b = ({ y: n, m: e, d: t }) => new Date(Date.UTC(n, e - 1, t)), ce = (n) => ({ y: n.getUTCFullYear(), m: n.getUTCMonth() + 1, d: n.getUTCDate() }), C = (n, e) => {
     const t = b(n);
-    return t.setUTCDate(t.getUTCDate() + e), re(t);
-  }, ae = ({ y: n, m: e, d: t }) => `${n}-${String(e).padStart(2, "0")}-${String(t).padStart(2, "0")}`, D = (n) => {
+    return t.setUTCDate(t.getUTCDate() + e), ce(t);
+  }, de = ({ y: n, m: e, d: t }) => `${n}-${String(e).padStart(2, "0")}-${String(t).padStart(2, "0")}`, R = (n) => {
     const e = b(n).getUTCDay();
-    return e !== 0 && e !== 6 && !X.includes(ae(n));
-  }, R = (n) => {
+    return e !== 0 && e !== 6 && !te.includes(de(n));
+  }, I = (n) => {
     let e = n;
-    for (; !D(e); ) e = C(e, 1);
+    for (; !R(e); ) e = C(e, 1);
     return e;
-  }, le = (n, e) => {
-    const t = $(e), i = Date.UTC(t.y, t.m - 1, t.d, t.h, t.min, t.s) - Math.floor(e.getTime() / 1e3) * 1e3;
-    return Date.UTC(n.y, n.m - 1, n.d, T, E) - i;
-  }, de = (n = /* @__PURE__ */ new Date()) => {
-    const e = $(n), t = { y: e.y, m: e.m, d: e.d }, i = e.h * 60 + e.min < T * 60 + E, s = D(t) && i ? t : R(C(t, 1));
-    let o = s;
-    for (let r = 0; r < B; r++) o = R(C(o, 1));
+  }, ve = (n, e) => {
+    const t = O(e), i = Date.UTC(t.y, t.m - 1, t.d, t.h, t.min, t.s) - Math.floor(e.getTime() / 1e3) * 1e3;
+    return Date.UTC(n.y, n.m - 1, n.d, M, $) - i;
+  }, pe = (n = /* @__PURE__ */ new Date()) => {
+    const e = O(n), t = { y: e.y, m: e.m, d: e.d }, i = e.h * 60 + e.min < M * 60 + $, r = R(t) && i ? t : I(C(t, 1));
+    let s = r;
+    for (let o = 0; o < ee; o++) s = I(C(s, 1));
     return {
-      dateLabel: `${se[b(o).getUTCDay()]}, ${oe[o.m - 1]} ${o.d}`,
-      msLeft: Math.max(0, le(s, n) - n.getTime())
+      dateLabel: `${ae[b(s).getUTCDay()]}, ${le[s.m - 1]} ${s.d}`,
+      msLeft: Math.max(0, ve(r, n) - n.getTime())
     };
-  }, ce = (n) => {
-    const e = Math.max(1, Math.ceil(n / 6e4)), t = Math.floor(e / 1440), i = Math.floor(e % 1440 / 60), s = e % 60;
-    return t > 0 ? `${t} d ${i} h` : i > 0 ? `${i} h ${s} min` : `${s} min`;
-  }, ve = (n) => {
+  }, he = (n) => {
+    const e = Math.max(1, Math.ceil(n / 6e4)), t = Math.floor(e / 1440), i = Math.floor(e % 1440 / 60), r = e % 60;
+    return t > 0 ? `${t} d ${i} h` : i > 0 ? `${i} h ${r} min` : `${r} min`;
+  }, ue = (n) => {
     const e = String(n ?? "").match(/(\d+)\s*(?:-|–|to)\s*(\d+)\s*business\s*days?/i);
     if (e) return `${e[1]}–${e[2]} business days`;
     const t = String(n ?? "").match(/(\d+)\s*business\s*days?/i);
     return t ? `${t[1]} business day${t[1] === "1" ? "" : "s"}` : "";
-  }, O = window.fetch.bind(window), pe = 8e3, m = async (n, e = {}) => {
-    const t = new AbortController(), i = setTimeout(() => t.abort(), pe);
+  }, A = window.fetch.bind(window), fe = 8e3, f = async (n, e = {}) => {
+    const t = new AbortController(), i = setTimeout(() => t.abort(), fe);
     try {
-      return await O(n, { credentials: "same-origin", ...e, signal: t.signal });
+      return await A(n, { credentials: "same-origin", ...e, signal: t.signal });
     } finally {
       clearTimeout(i);
     }
-  }, he = ({ country: n, province: e, zip: t }) => new URLSearchParams({
+  }, me = ({ country: n, province: e, zip: t }) => new URLSearchParams({
     "shipping_address[zip]": t,
     "shipping_address[country]": n,
     "shipping_address[province]": e
-  }), ue = (n) => {
+  }), ge = (n) => {
     const e = n.map((t) => ({
       name: String(t.presentment_name || t.name || ""),
       priceCents: Math.round(Number(t.price) * 100),
-      days: ve(t.description)
+      days: ue(t.description)
     })).filter((t) => t.name && Number.isFinite(t.priceCents));
     return e.filter((t) => t.priceCents > 0 || !e.some((i) => i.name === t.name && i.priceCents > 0));
-  }, I = (n) => !!(n && !Array.isArray(n) && (n.zip || n.country || n.province)), fe = (n) => new Promise((e) => setTimeout(e, n)), A = async (n) => {
-    const e = he(n), t = await m(`/cart/prepare_shipping_rates.json?${e}`, { method: "POST" });
-    if (t.status === 422) return I(await t.json().catch(() => null)) ? { kind: "invalid_zip" } : { kind: "error" };
+  }, P = (n) => !!(n && !Array.isArray(n) && (n.zip || n.country || n.province)), ye = (n) => new Promise((e) => setTimeout(e, n)), q = async (n) => {
+    const e = me(n), t = await f(`/cart/prepare_shipping_rates.json?${e}`, { method: "POST" });
+    if (t.status === 422) return P(await t.json().catch(() => null)) ? { kind: "invalid_zip" } : { kind: "error" };
     if (!t.ok) return { kind: "error" };
     for (let i = 0; i < 12; i++) {
-      const s = await m(`/cart/async_shipping_rates.json?${e}`);
-      if (s.status === 422) return I(await s.json().catch(() => null)) ? { kind: "invalid_zip" } : { kind: "error" };
-      if (!s.ok) return { kind: "error" };
-      const o = await s.json().catch(() => null);
-      if (o && Array.isArray(o.shipping_rates)) {
-        const a = ue(o.shipping_rates);
+      const r = await f(`/cart/async_shipping_rates.json?${e}`);
+      if (r.status === 422) return P(await r.json().catch(() => null)) ? { kind: "invalid_zip" } : { kind: "error" };
+      if (!r.ok) return { kind: "error" };
+      const s = await r.json().catch(() => null);
+      if (s && Array.isArray(s.shipping_rates)) {
+        const a = ge(s.shipping_rates);
         return a.length ? { kind: "ok", rates: a } : { kind: "unavailable" };
       }
-      await fe(500);
+      await ye(500);
     }
     return { kind: "error" };
-  }, me = (n) => {
+  }, S = (n) => {
     const e = document.cookie.match(new RegExp(`(?:^|; )${n}=([^;]*)`));
-    return e ? decodeURIComponent(e[1]) : "";
-  }, z = (n) => {
-    document.cookie = `cart=${n}; path=/`;
+    return e ? e[1] : "";
+  }, xe = () => {
+    const n = location.hostname, e = n.replace(/^www\./, "");
+    return ["", `; domain=${n}`, `; domain=.${n}`, `; domain=${e}`, `; domain=.${e}`];
+  }, we = () => {
+    xe().forEach((n) => {
+      document.cookie = `cart=; path=/${n}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+    });
+  }, _ = (n) => {
+    we(), document.cookie = `cart=${n}; path=/`;
   };
-  let q = Promise.resolve();
-  const ge = (n, e) => {
+  let z = Promise.resolve(), U = Promise.resolve();
+  const F = () => U, be = (n) => {
+    let e = 0;
+    const t = setInterval(() => {
+      S("cart") !== n && _(n), ++e >= 10 && clearInterval(t);
+    }, 300);
+  }, Ce = (n, e) => {
     const t = async () => {
-      const s = me("cart");
-      z(`fake-cart-cookie___${Date.now()}${Math.floor(Math.random() * 1e3)}`);
+      S("cart") || await f("/cart/update.js", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(() => null);
+      const r = S("cart");
+      if (!r) return { kind: "error" };
+      let s = () => {
+      };
+      U = new Promise((o) => s = o), _(`fake-cart-cookie___${Date.now()}${Math.floor(Math.random() * 1e3)}`);
       try {
-        return (await m("/cart/add.js", {
+        return (await f("/cart/add.js", {
           method: "POST",
           body: new FormData(e),
           headers: { "X-Requested-With": "XMLHttpRequest" }
-        })).ok ? await A(n) : { kind: "error" };
+        })).ok ? await q(n) : { kind: "error" };
       } finally {
-        s ? z(s) : document.cookie = "cart=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+        _(r), s(), be(r);
       }
-    }, i = q.then(t, t);
-    return q = i.catch(() => {
+    }, i = z.then(t, t);
+    return z = i.catch(() => {
     }), i;
-  }, ye = async (n, e, t) => {
+  }, Se = async (n, e, t) => {
     try {
-      return e > 0 ? await A(n) : t ? await ge(n, t) : { kind: "error" };
+      return e > 0 ? await q(n) : t ? await Ce(n, t) : { kind: "error" };
     } catch {
       return { kind: "error" };
     }
   };
-  let S = null;
-  const P = "vvdl_countries", xe = async () => {
-    const n = await (await m("/cart")).text(), e = new DOMParser().parseFromString(n, "text/html");
+  let k = null;
+  const H = "vvdl_countries", _e = async () => {
+    const n = await (await f("/cart")).text(), e = new DOMParser().parseFromString(n, "text/html");
     return Array.from(e.querySelectorAll('select[name="country"] option')).filter((t) => t.value && t.value !== "---").map((t) => {
       let i = [];
       try {
@@ -742,41 +758,41 @@
       }
       return { name: t.value, provinces: i };
     });
-  }, we = async () => {
-    const n = await (await m("/services/javascripts/countries.js")).text(), e = JSON.parse(n.slice(n.indexOf("{"), n.lastIndexOf("}") + 1));
+  }, ke = async () => {
+    const n = await (await f("/services/javascripts/countries.js")).text(), e = JSON.parse(n.slice(n.indexOf("{"), n.lastIndexOf("}") + 1));
     return Object.keys(e).map((i) => ({
       name: i,
-      provinces: (e[i].provinces ?? []).map((s) => [s, s])
-    })).sort((i, s) => +(s.name === "United States") - +(i.name === "United States"));
-  }, be = () => (S ?? (S = (async () => {
+      provinces: (e[i].provinces ?? []).map((r) => [r, r])
+    })).sort((i, r) => +(r.name === "United States") - +(i.name === "United States"));
+  }, Le = () => (k ?? (k = (async () => {
     try {
-      const e = sessionStorage.getItem(P);
+      const e = sessionStorage.getItem(H);
       if (e) return JSON.parse(e);
     } catch {
     }
-    let n = await xe().catch(() => []);
+    let n = await _e().catch(() => []);
     if (n.length) {
       try {
-        sessionStorage.setItem(P, JSON.stringify(n));
+        sessionStorage.setItem(H, JSON.stringify(n));
       } catch {
       }
       return n;
     }
-    return n = await we().catch(() => []), n.length ? n : (S = null, [{ name: "United States", provinces: [] }]);
-  })()), S), L = "Please enter a valid ZIP code.";
-  j({ name: "PDP Delivery & Returns", dev: "AI" });
-  const v = "PDP Delivery", U = "vvdl_location", u = "United States", F = /\/cart\/(add|change|update|clear)(\.js)?(\?|$)/;
-  class Ce {
+    return n = await ke().catch(() => []), n.length ? n : (k = null, [{ name: "United States", provinces: [] }]);
+  })()), k), L = "Please enter a valid ZIP code.";
+  Z({ name: "PDP Delivery & Returns", dev: "AI" });
+  const h = "PDP Delivery", V = "vvdl_location", u = "United States", j = /\/cart\/(add|change|update|clear)(\.js)?(\?|$)/;
+  class Te {
     constructor() {
       this.form = null, this.location = null, this.cart = { total_price: 0, item_count: 0 }, this.rates = null, this.status = "idle", this.requestId = 0, this.countries = [], this.init();
     }
     async init() {
-      const e = await H("form.product-form .product-form__buy-buttons");
+      const e = await Y("form.product-form .product-form__buy-buttons");
       if (document.querySelector(".vvdl")) return;
-      document.head.insertAdjacentHTML("beforeend", `<style class="vvdl-style">${V}</style>`), this.form = e.closest("form"), this.hideNativeNote(), e.insertAdjacentHTML("afterend", ie()), this.root = document.querySelector(".vvdl"), this.bindEvents(), this.watchCart(), this.avoidSubscriptionWidget(), W(this.root, "pdp_delivery_view", v, "Delivery & returns block viewed"), setInterval(() => this.renderRates(), 3e4), this.renderRates();
+      document.head.insertAdjacentHTML("beforeend", `<style class="vvdl-style">${W}</style>`), this.form = e.closest("form"), this.hideNativeNote(), e.insertAdjacentHTML("afterend", se()), this.root = document.querySelector(".vvdl"), this.bindEvents(), this.watchCart(), this.avoidSubscriptionWidget(), this.watchSelectedPrice(), J(this.root, "pdp_delivery_view", h, "Delivery & returns block viewed"), setInterval(() => this.renderRates(), 3e4), this.renderRates();
       const [t] = await Promise.all([this.resolveLocation(), this.refreshCart()]);
       if (!t) {
-        f("PDP Delivery: location not detected, showing the edit form", "warn"), await this.openEdit();
+        m("PDP Delivery: location not detected, showing the edit form", "warn"), await this.openEdit();
         return;
       }
       this.location = t, this.estimate();
@@ -792,53 +808,82 @@
     // ─── Location ──────────────────────────────────────────────────────────────
     async resolveLocation() {
       try {
-        const i = sessionStorage.getItem(U);
+        const i = sessionStorage.getItem(V);
         if (i) return JSON.parse(i);
       } catch {
       }
-      const e = await Z();
+      const e = await G();
       if (!e) return null;
-      const t = await J(e.zip);
+      const t = await X(e.zip);
       return t ? { country: u, province: x[t.state] ?? t.state, zip: e.zip } : null;
     }
     saveLocation(e) {
       this.location = e;
       try {
-        sessionStorage.setItem(U, JSON.stringify(e));
+        sessionStorage.setItem(V, JSON.stringify(e));
       } catch {
       }
     }
     placeLabel() {
       if (!this.location) return "";
       const { country: e, province: t, zip: i } = this.location;
-      return `${e === u ? M(t) || t : t || e} ${i}`.trim();
+      return `${e === u ? N(t) || t : t || e} ${i}`.trim();
     }
     isFreeShippingRegion() {
-      return this.location ? this.location.country !== u ? !1 : Q.includes(M(this.location.province)) : !0;
+      return this.location ? this.location.country !== u ? !1 : ne.includes(N(this.location.province)) : !0;
     }
     // ─── Cart ──────────────────────────────────────────────────────────────────
     async refreshCart() {
       try {
-        const e = await O("/cart.js", { credentials: "same-origin" });
+        const e = await A("/cart.js", { credentials: "same-origin" });
         e.ok && (this.cart = await e.json());
       } catch {
       }
     }
+    // Larger of the cart total and the order this PDP would make (the theme's "Price:" line:
+    // selected size × quantity, subscription discount included). Not summed, so an item that is
+    // already in the cart is never counted twice.
+    orderTotalCents() {
+      return Math.max(this.cart.total_price, this.selectionCents());
+    }
+    selectionCents() {
+      var i, r;
+      const t = (((r = (i = this.form) == null ? void 0 : i.querySelector(".product-form__info-item .price-list .price")) == null ? void 0 : r.textContent) ?? "").replace(/,/g, "").match(/\d+(?:\.\d+)?/);
+      return t ? Math.round(parseFloat(t[0]) * 100) : 0;
+    }
+    watchSelectedPrice() {
+      var t;
+      const e = (t = this.form) == null ? void 0 : t.querySelector(".product-form__info-item .product-form__info-content");
+      e && new MutationObserver(() => this.renderRates()).observe(e, { childList: !0, subtree: !0, characterData: !0 });
+    }
     watchCart() {
-      var s;
-      const e = window.fetch;
-      window.fetch = async (o, a) => {
-        const r = await e(o, a), d = typeof o == "string" ? o : o instanceof Request ? o.url : String(o);
-        return r.ok && F.test(d) && this.scheduleReestimate(!0), r;
+      var a;
+      const e = window.fetch, t = (o) => {
+        try {
+          return new URL(o, location.href).origin === location.origin;
+        } catch {
+          return !1;
+        }
       };
-      const t = XMLHttpRequest.prototype.open, i = this;
-      XMLHttpRequest.prototype.open = function(o, a, ...r) {
-        return F.test(String(a)) && this.addEventListener("load", () => i.scheduleReestimate(!0)), t.call(this, o, a, ...r);
+      window.fetch = async (o, l) => {
+        const d = typeof o == "string" ? o : o instanceof Request ? o.url : String(o);
+        t(d) && await F();
+        const v = await e(o, l);
+        return v.ok && j.test(d) && this.scheduleReestimate(!0), v;
+      };
+      const i = XMLHttpRequest.prototype.open, r = this;
+      XMLHttpRequest.prototype.open = function(o, l, ...d) {
+        return j.test(String(l)) && this.addEventListener("load", () => r.scheduleReestimate(!0)), this.__vvdlSameOrigin = t(String(l)), i.call(this, o, l, ...d);
+      };
+      const s = XMLHttpRequest.prototype.send;
+      XMLHttpRequest.prototype.send = function(o) {
+        if (!this.__vvdlSameOrigin) return s.call(this, o);
+        F().then(() => s.call(this, o));
       }, ["cart:rerendered", "cart:refresh", "product:added"].forEach(
         (o) => document.addEventListener(o, () => this.scheduleReestimate(!0))
-      ), (s = this.form) == null || s.addEventListener("change", (o) => {
-        const a = o.target;
-        a.closest(".vvdl") || this.cart.item_count === 0 && /^(id|option)/.test(a.name || "") && this.scheduleReestimate(!1);
+      ), (a = this.form) == null || a.addEventListener("change", (o) => {
+        const l = o.target;
+        l.closest(".vvdl") || this.cart.item_count === 0 && l.name && this.scheduleReestimate(!1);
       });
     }
     scheduleReestimate(e) {
@@ -852,45 +897,45 @@
     async estimate(e) {
       const t = e ?? this.location;
       if (!t) return;
-      const i = ++this.requestId, s = this.root.querySelector(".vvdl-estimate");
-      e ? (s.disabled = !0, this.root.classList.add("vvdl--estimating")) : (this.status = "loading", this.renderRates());
-      const o = await ye(t, this.cart.item_count, this.form);
-      if (e && (s.disabled = !1, this.root.classList.remove("vvdl--estimating")), i === this.requestId) {
-        if (e && o.kind === "invalid_zip") {
-          c("pdp_delivery_estimate_error", "Invalid zip code (estimator)", "error", v), this.showError(L);
+      const i = ++this.requestId, r = this.root.querySelector(".vvdl-estimate");
+      e ? (r.disabled = !0, this.root.classList.add("vvdl--estimating")) : (this.status = "loading", this.renderRates());
+      const s = await Se(t, this.cart.item_count, this.form);
+      if (e && (r.disabled = !1, this.root.classList.remove("vvdl--estimating")), i === this.requestId) {
+        if (e && s.kind === "invalid_zip") {
+          p("pdp_delivery_estimate_error", "Invalid zip code (estimator)", "error", h), this.showError(L);
           return;
         }
-        if (e && (this.saveLocation(e), this.root.dataset.state = "view"), o.kind === "invalid_zip") {
-          this.status = "idle", this.rates = null, c("pdp_delivery_estimate_error", "Invalid zip code (estimator)", "error", v), await this.openEdit(), this.showError(L);
+        if (e && (this.saveLocation(e), this.root.dataset.state = "view"), s.kind === "invalid_zip") {
+          this.status = "idle", this.rates = null, p("pdp_delivery_estimate_error", "Invalid zip code (estimator)", "error", h), await this.openEdit(), this.showError(L);
           return;
         }
-        this.rates = o.kind === "ok" ? o.rates : null, this.status = o.kind === "ok" ? "ready" : o.kind, o.kind === "unavailable" && c("pdp_delivery_unavailable", `Unavailable: ${this.location.country}`, "error", v), o.kind === "error" && f(`PDP Delivery: estimator failed for ${this.placeLabel()}, hiding rates and dates`, "warn"), this.renderRates();
+        this.rates = s.kind === "ok" ? s.rates : null, this.status = s.kind === "ok" ? "ready" : s.kind, s.kind === "unavailable" && p("pdp_delivery_unavailable", `Unavailable: ${this.location.country}`, "error", h), s.kind === "error" && m(`PDP Delivery: estimator failed for ${this.placeLabel()}, hiding rates and dates`, "warn"), this.renderRates();
       }
     }
     // ─── Render ────────────────────────────────────────────────────────────────
     renderRates() {
       var g;
       if (!this.root) return;
-      const e = (l) => this.root.querySelector(l);
+      const e = (c) => this.root.querySelector(c);
       e(".vvdl-place").textContent = this.placeLabel();
-      const t = this.status === "unavailable", i = this.status === "ready" ? this.rates ?? [] : [], s = i.find((l) => /standard/i.test(l.name)), o = i.find((l) => /expedit/i.test(l.name)), a = i.filter((l) => l !== s && l !== o), r = this.isFreeShippingRegion(), d = r && this.cart.total_price >= _, p = e(".vvdl-standard");
-      if (d)
-        p.innerHTML = `Standard: <b class="vvdl-accent">free on this order</b>${s != null && s.days ? ` · ${s.days}` : ""}`;
+      const t = this.status === "unavailable", i = this.status === "ready" ? this.rates ?? [] : [], r = i.find((c) => /standard/i.test(c.name)), s = i.find((c) => /expedit/i.test(c.name)), a = i.filter((c) => c !== r && c !== s), o = this.isFreeShippingRegion(), l = o && this.orderTotalCents() >= E, d = e(".vvdl-standard");
+      if (l)
+        d.innerHTML = `Standard: <b class="vvdl-accent">free on this order</b>${r != null && r.days ? ` · ${r.days}` : ""}`;
       else {
-        const l = ["Standard"];
-        s && l.push(s.priceCents > 0 ? w(s.priceCents) : "Free"), s != null && s.days && l.push(s.days), r && l.push(`free on orders <b class="vvdl-accent">over $${_ / 100}</b>`), p.innerHTML = l.join(" · ");
+        const c = ["Standard"];
+        r && c.push(r.priceCents > 0 ? w(r.priceCents) : "Free"), r != null && r.days && c.push(r.days), o && c.push(`free on orders <b class="vvdl-accent">over $${E / 100}</b>`), d.innerHTML = c.join(" · ");
       }
-      p.hidden = t || !r && !s;
-      const h = e(".vvdl-expedited");
-      if (o) {
-        let l = `<b>Expedited</b> · ${w(o.priceCents)}`;
+      d.hidden = t || !o && !r;
+      const v = e(".vvdl-expedited");
+      if (s) {
+        let c = `<b>Expedited</b> · ${w(s.priceCents)}`;
         if (((g = this.location) == null ? void 0 : g.country) === u) {
-          const { dateLabel: Se, msLeft: Le } = de();
-          l += ` · get it by <b>${Se}</b> <span class="vvdl-countdown">if you order within <span class="vvdl-timer">${ce(Le)}</span></span>`;
+          const { dateLabel: Ee, msLeft: Me } = pe();
+          c += ` · get it by <b>${Ee}</b> <span class="vvdl-countdown">if you order within <span class="vvdl-timer">${he(Me)}</span></span>`;
         }
-        h.innerHTML = l;
+        v.innerHTML = c;
       }
-      h.hidden = !o, e(".vvdl-rate-sep").hidden = !o || p.hidden, e(".vvdl-extra").innerHTML = a.map((l) => `<p class="vvdl-row"><b>${l.name}</b> · ${l.priceCents > 0 ? w(l.priceCents) : "Free"}${l.days ? ` · ${l.days}` : ""}</p>`).join(""), e(".vvdl-unavailable").hidden = !t, this.root.classList.toggle("vvdl--loading", this.status === "loading");
+      v.hidden = !s, e(".vvdl-rate-sep").hidden = !s || d.hidden, e(".vvdl-extra").innerHTML = a.map((c) => `<p class="vvdl-row"><b>${c.name}</b> · ${c.priceCents > 0 ? w(c.priceCents) : "Free"}${c.days ? ` · ${c.days}` : ""}</p>`).join(""), e(".vvdl-unavailable").hidden = !t, this.root.classList.toggle("vvdl--loading", this.status === "loading");
     }
     // Desktop: the Appstle subscription widget is absolutely positioned on the right of the
     // product form and grows (terms text) when "Subscribe" is picked. Start our block below it.
@@ -899,19 +944,19 @@
         var g;
         const a = (g = this.form) == null ? void 0 : g.querySelector(".appstle-widget-container");
         if (this.root.style.marginTop = "", !a || innerWidth <= 768 || getComputedStyle(a).position !== "absolute") return;
-        const r = a.getBoundingClientRect(), d = this.root.getBoundingClientRect(), p = r.left < d.right && r.right > d.left, h = r.bottom + 16 - d.top;
-        r.height && p && h > 0 && (this.root.style.marginTop = `${parseFloat(getComputedStyle(this.root).marginTop) + h}px`);
+        const o = a.getBoundingClientRect(), l = this.root.getBoundingClientRect(), d = o.left < l.right && o.right > l.left, v = o.bottom + 16 - l.top;
+        o.height && d && v > 0 && (this.root.style.marginTop = `${parseFloat(getComputedStyle(this.root).marginTop) + v}px`);
       };
       let t = 0;
       const i = () => {
         cancelAnimationFrame(t), t = requestAnimationFrame(e);
-      }, s = new ResizeObserver(i), o = () => {
-        var r;
-        const a = (r = this.form) == null ? void 0 : r.querySelector(".appstle-widget-container");
-        a && s.observe(a);
+      }, r = new ResizeObserver(i), s = () => {
+        var o;
+        const a = (o = this.form) == null ? void 0 : o.querySelector(".appstle-widget-container");
+        a && r.observe(a);
       };
-      o(), this.form && (s.observe(this.form), new MutationObserver(() => {
-        o(), i();
+      s(), this.form && (r.observe(this.form), new MutationObserver(() => {
+        s(), i();
       }).observe(this.form, { childList: !0, subtree: !0 })), addEventListener("resize", i), i();
     }
     showError(e) {
@@ -920,30 +965,30 @@
     }
     // ─── Edit state ────────────────────────────────────────────────────────────
     async openEdit() {
-      var s, o, a;
-      this.root.dataset.state = "edit", this.countries.length || (this.countries = await be());
-      const e = this.root.querySelector(".vvdl-form"), t = e.querySelector('[data-field="country"]'), i = ((s = this.location) == null ? void 0 : s.country) ?? u;
-      t.innerHTML = this.countries.map((r) => `<option value="${r.name}"${r.name === i ? " selected" : ""}>${r.name}</option>`).join(""), this.fillProvinces((o = this.location) == null ? void 0 : o.province), e.querySelector('[data-field="zip"]').value = ((a = this.location) == null ? void 0 : a.zip) ?? "", e.querySelector(".vvdl-error").hidden = !0;
+      var r, s, a;
+      this.root.dataset.state = "edit", this.countries.length || (this.countries = await Le());
+      const e = this.root.querySelector(".vvdl-form"), t = e.querySelector('[data-field="country"]'), i = ((r = this.location) == null ? void 0 : r.country) ?? u;
+      t.innerHTML = this.countries.map((o) => `<option value="${o.name}"${o.name === i ? " selected" : ""}>${o.name}</option>`).join(""), this.fillProvinces((s = this.location) == null ? void 0 : s.province), e.querySelector('[data-field="zip"]').value = ((a = this.location) == null ? void 0 : a.zip) ?? "", e.querySelector(".vvdl-error").hidden = !0;
     }
     fillProvinces(e) {
       var a;
-      const t = this.root.querySelector(".vvdl-form"), i = t.querySelector('[data-field="country"]').value, s = t.querySelector('[data-field="province"]');
-      let o = ((a = this.countries.find((r) => r.name === i)) == null ? void 0 : a.provinces) ?? [];
-      !o.length && i === u && (o = Object.values(x).map((r) => [r, r])), s.innerHTML = o.map(([r, d]) => `<option value="${r}"${r === e ? " selected" : ""}>${d}</option>`).join(""), t.querySelector(".vvdl-field--province").hidden = !o.length, this.root.classList.toggle("vvdl--no-province", !o.length);
+      const t = this.root.querySelector(".vvdl-form"), i = t.querySelector('[data-field="country"]').value, r = t.querySelector('[data-field="province"]');
+      let s = ((a = this.countries.find((o) => o.name === i)) == null ? void 0 : a.provinces) ?? [];
+      !s.length && i === u && (s = Object.values(x).map((o) => [o, o])), r.innerHTML = s.map(([o, l]) => `<option value="${o}"${o === e ? " selected" : ""}>${l}</option>`).join(""), t.querySelector(".vvdl-field--province").hidden = !s.length, this.root.classList.toggle("vvdl--no-province", !s.length);
     }
     submitEdit() {
-      const e = this.root.querySelector(".vvdl-form"), t = e.querySelector('[data-field="country"]').value, s = e.querySelector(".vvdl-field--province").hidden ? "" : e.querySelector('[data-field="province"]').value, o = e.querySelector('[data-field="zip"]').value.trim();
-      if (!o || t === u && !/^\d{5}(-\d{4})?$/.test(o)) {
-        this.showError(L), c("pdp_delivery_estimate_error", "Invalid zip code", "error", v);
+      const e = this.root.querySelector(".vvdl-form"), t = e.querySelector('[data-field="country"]').value, r = e.querySelector(".vvdl-field--province").hidden ? "" : e.querySelector('[data-field="province"]').value, s = e.querySelector('[data-field="zip"]').value.trim();
+      if (!s || t === u && !/^\d{5}(-\d{4})?$/.test(s)) {
+        this.showError(L), p("pdp_delivery_estimate_error", "Invalid zip code", "error", h);
         return;
       }
-      c("pdp_delivery_estimate", `Estimate: ${t}`, "click", v), e.querySelector(".vvdl-error").hidden = !0, this.estimate({ country: t, province: s, zip: o });
+      p("pdp_delivery_estimate", `Estimate: ${t}`, "click", h), e.querySelector(".vvdl-error").hidden = !0, this.estimate({ country: t, province: r, zip: s });
     }
     bindEvents() {
       this.root.querySelector(".vvdl-change").addEventListener("click", () => {
-        c("pdp_delivery_change", "Change location", "click", v), this.openEdit();
+        p("pdp_delivery_change", "Change location", "click", h), this.openEdit();
       }), this.root.querySelector(".vvdl-change-inline").addEventListener("click", () => {
-        c("pdp_delivery_change", "Change location (unavailable)", "click", v), this.openEdit();
+        p("pdp_delivery_change", "Change location (unavailable)", "click", h), this.openEdit();
       }), ["change", "input"].forEach((t) => this.root.addEventListener(t, (i) => i.stopPropagation()));
       const e = this.root.querySelector(".vvdl-form");
       e.querySelector('[data-field="country"]').addEventListener("change", () => this.fillProvinces()), e.querySelector(".vvdl-estimate").addEventListener("click", (t) => {
@@ -952,10 +997,10 @@
         t.key === "Enter" && (t.preventDefault(), t.stopPropagation(), this.submitEdit());
       }), this.root.querySelector(".vvdl-policy").addEventListener(
         "click",
-        () => c("pdp_delivery_return_policy", "Return policy", "click", v)
+        () => p("pdp_delivery_return_policy", "Return policy", "click", h)
       );
     }
   }
-  new Ce();
+  new Te();
 })();
 //# sourceMappingURL=index.js.map
