@@ -111,11 +111,11 @@
 }
 
 .vvdl-accent {
-  color: #007085;
+  color: inherit;
 }
 
 .vvdl-timer {
-  color: #007085;
+  color: inherit;
   font-weight: 600;
 }
 
@@ -920,18 +920,18 @@
       e(".vvdl-place").textContent = this.placeLabel();
       const t = this.status === "unavailable", i = this.status === "ready" ? this.rates ?? [] : [], r = i.find((c) => /standard/i.test(c.name)), s = i.find((c) => /expedit/i.test(c.name)), a = i.filter((c) => c !== r && c !== s), o = this.isFreeShippingRegion(), l = o && this.orderTotalCents() >= E, d = e(".vvdl-standard");
       if (l)
-        d.innerHTML = `Standard: <b class="vvdl-accent">free on this order</b>${r != null && r.days ? ` · ${r.days}` : ""}`;
+        d.innerHTML = `<b>Standard</b>: <b class="vvdl-accent">free on this order</b>${r != null && r.days ? `, ${r.days}` : ""}`;
       else {
-        const c = ["Standard"];
-        r && c.push(r.priceCents > 0 ? w(r.priceCents) : "Free"), r != null && r.days && c.push(r.days), o && c.push(`free on orders <b class="vvdl-accent">over $${E / 100}</b>`), d.innerHTML = c.join(" · ");
+        const c = ["<b>Standard</b>"];
+        r && c.push(r.priceCents > 0 ? w(r.priceCents) : "Free"), r != null && r.days && c.push(r.days), o && c.push(`free on orders <b class="vvdl-accent">over $${E / 100}</b>`), d.innerHTML = `${c[0]}${c.length > 1 ? ": " + c.slice(1).join(", ") : ""}`;
       }
       d.hidden = t || !o && !r;
       const v = e(".vvdl-expedited");
       if (s) {
-        let c = `<b>Expedited</b> · ${w(s.priceCents)}`;
+        let c = `<b>Expedited</b>: ${w(s.priceCents)}`;
         if (((g = this.location) == null ? void 0 : g.country) === u) {
           const { dateLabel: Ee, msLeft: Me } = pe();
-          c += ` · get it by <b>${Ee}</b> <span class="vvdl-countdown">if you order within <span class="vvdl-timer">${he(Me)}</span></span>`;
+          c += `, get it by <b>${Ee}</b> <span class="vvdl-countdown">if you order within <b class="vvdl-timer">${he(Me)}</b></span>`;
         }
         v.innerHTML = c;
       }
