@@ -358,6 +358,12 @@
     display: table;
   }
 }
+
+@media (max-width: 640px) {
+  .vvdl {
+    order: 2;
+  }
+}
 `, p = (n, e, t, i = "") => {
     window.dataLayer = window.dataLayer || [], window.dataLayer.push({
       event: "event-to-ga4",
