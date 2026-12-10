@@ -442,8 +442,29 @@
 }
 
 @media (min-width: 64em) {
+  body {
+    --gb-gutter: 18px;
+  }
+}
+@media (min-width: 64em) and (min-width: 1440px) {
+  body {
+    --gb-gutter: 60px;
+  }
+}
+@media (min-width: 64em) {
+  body.ux .o-page__header .o-region--header {
+    padding-inline: max(var(--gb-gutter), (100% - 1320px) / 2);
+  }
+  body.ux .o-page__header .block-system-branding-block--header .site-logo--desktop {
+    width: 151px;
+    margin-inline: 0;
+  }
+  body.ux .o-page__header .block-system-branding-block--header .site-logo--desktop img {
+    width: 100%;
+    height: auto;
+  }
   .pfq_entry.gb_hero {
-    padding: 40px 60px 0;
+    padding: 40px var(--gb-gutter) 0;
   }
   .pfq_entry.gb_hero .pfq_entry__inner {
     align-items: stretch;
@@ -520,13 +541,14 @@
   }
   .pfq_entry.gb_hero .pfq_entry__options {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
   .pfq_entry.gb_hero .pfq_entry__option {
+    gap: 4px;
     height: 52px;
     margin: 0;
-    padding: 0 16px 0 20px;
+    padding: 0 16px;
     border-width: 2px;
     border-color: #d6d6d6;
     border-radius: 12px;
@@ -536,8 +558,9 @@
     color: #2b3635;
     font-size: 16px;
     font-weight: 500;
-    line-height: 26px;
-    white-space: nowrap;
+    line-height: 20px;
+    letter-spacing: -0.3px;
+    min-width: 0;
   }
   .pfq_entry.gb_hero .pfq_entry__option-chevron svg {
     width: 18px;
