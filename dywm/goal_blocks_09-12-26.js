@@ -642,6 +642,44 @@
     background: rgba(43, 54, 53, 0.12);
   }
 }
+@media (max-width: 63.9375em) {
+  .pfq_entry.gb_hero .pfq_entry__option {
+    gap: 8px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .pfq_entry.gb_hero .pfq_entry__option-label {
+    font-size: 14px;
+    letter-spacing: -0.2px;
+    min-width: 0;
+  }
+  .pfq_entry.gb_hero .pfq_entry__rating {
+    gap: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 63.9375em) and (max-width: 359px) {
+  .pfq_entry.gb_hero .pfq_entry__rating {
+    white-space: normal;
+  }
+}
+@media (max-width: 63.9375em) {
+  .pfq_entry.gb_hero .pfq_entry__rating-stars svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (max-width: 429px) {
+  .gb_section .gb_feature_photo {
+    width: 104px;
+  }
+  .gb_section .gb_feature_title {
+    font-size: 17px;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+  }
+}
 `, p = (e, n, t, i = "") => {
     window.dataLayer = window.dataLayer || [], window.dataLayer.push({
       event: "event-to-ga4",
@@ -650,7 +688,7 @@
       event_type: t,
       event_loc: i
     }), h(`Event: ${e} | ${n} | ${t} | ${i}`, "success");
-  }, c = (e) => new Promise((n) => {
+  }, d = (e) => new Promise((n) => {
     const t = document.querySelector(e);
     t && n(t);
     const i = new MutationObserver(() => {
@@ -734,7 +772,7 @@
     let n = setInterval(function() {
       typeof window.clarity == "function" && (clearInterval(n), window.clarity("set", e, "variant_1"));
     }, 1e3);
-  }, d = (e, n, t, i, o = 1e3, r = 0.5) => {
+  }, c = (e, n, t, i, o = 1e3, r = 0.5) => {
     let a, l;
     if (a = new IntersectionObserver(
       function(g) {
@@ -775,7 +813,7 @@
 <path id="Vector" d="M5 12H19M13 18L19 12L13 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#007170"/>
 </g>
 </svg>
-`, w = `<svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+`, m = `<svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Lotus watermark">
 <path d="M194.588 20.9271C192.057 13.6618 189.326 7.8082 187.481 4.17886C185.768 0.809518 181.917 -0.786032 178.324 0.386002C174.449 1.64893 168.373 3.85945 161.439 7.21101C165.624 12.2683 169.886 18.161 173.597 24.727C180.859 22.7008 188.033 21.5435 194.588 20.9271Z" fill="#DCE8EE" fill-opacity="0.2"/>
 <path d="M98.5606 7.2105C91.6264 3.85894 85.5504 1.64843 81.6758 0.385494C78.0825 -0.786539 74.2312 0.80901 72.5189 4.17835C70.6735 7.8082 67.943 13.6618 65.4115 20.9271C71.9664 21.5435 79.1413 22.7008 86.4035 24.7265C90.1136 18.1605 94.3757 12.2678 98.5606 7.2105Z" fill="#DCE8EE" fill-opacity="0.2"/>
@@ -796,7 +834,7 @@
 <path d="M169.339 212.841C169.754 212.12 178.275 197.13 179.637 179.637C197.13 178.275 212.12 169.754 212.841 169.34C215.833 167.616 217.292 164.095 216.395 160.76C216.179 159.957 211.603 143.332 200.197 130C211.603 116.668 216.179 100.043 216.395 99.2395C217.291 95.9052 215.833 92.384 212.841 90.66C212.12 90.2451 197.129 81.7235 179.637 80.3631C178.275 62.8704 169.754 47.8792 169.34 47.1587C167.616 44.1666 164.095 42.7077 160.76 43.6055C159.957 43.8213 143.332 48.3967 130 59.8027C116.667 48.3972 100.043 43.8218 99.24 43.6055C95.9052 42.7082 92.384 44.1671 90.6605 47.1592C90.2451 47.8798 81.725 62.8709 80.3631 80.3631C62.8704 81.725 47.8792 90.2456 47.1592 90.6605C44.1666 92.3845 42.7082 95.9057 43.6055 99.24C43.8213 100.043 48.3967 116.668 59.8027 130C48.3967 143.332 43.8213 159.957 43.6055 160.761C42.7087 164.095 44.1666 167.616 47.1592 169.34C47.8798 169.755 62.8704 178.276 80.3631 179.638C81.725 197.13 90.2456 212.121 90.6605 212.841C91.5223 214.338 92.8334 215.451 94.3462 216.077C95.859 216.704 97.5724 216.844 99.24 216.395C100.043 216.179 116.668 211.604 130 200.198C143.332 211.604 159.958 216.179 160.761 216.396C164.095 217.292 167.616 215.833 169.339 212.841ZM130 168.086C108.999 168.086 91.9138 151 91.9138 130C91.9138 108.999 108.999 91.9138 130 91.9138C151 91.9138 168.086 108.999 168.086 130C168.086 151 151 168.086 130 168.086Z" fill="#DCE8EE" fill-opacity="0.2"/>
 </g>
 </svg>
-`, m = `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+`, w = `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="DYWM duotone icon / Beginners">
 <path id="Vector" d="M8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12Z" fill="#FAA900"/>
 <path id="Vector_2" d="M24 41V23" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#007DB8"/>
@@ -832,7 +870,7 @@
       title: "Yoga for Beginners",
       subtitle: "Gentle, step-by-step classes to build the basics.",
       link: "/yoga-beginners",
-      icon: m
+      icon: w
     },
     {
       key: "better_sleep",
@@ -879,7 +917,7 @@
     /* HTML */
     `
   <a class="gb_goal" href="${e.link}" data-gb-goal="${e.key}" data-gb-title="${e.title}">
-    <span class="gb_lotus" aria-hidden="true">${w}</span>
+    <span class="gb_lotus" aria-hidden="true">${m}</span>
     <span class="gb_goal_text">
       <span class="gb_goal_title">${e.title}</span>
       <span class="gb_goal_sub">${e.subtitle}</span>
@@ -959,7 +997,7 @@
 `
   ), H = async () => {
     var n, t;
-    const e = await c(".pfq_entry");
+    const e = await d(".pfq_entry");
     e.classList.contains("gb_hero") || (e.classList.add("gb_hero"), (n = e.querySelector(".pfq_entry__card")) == null || n.insertAdjacentHTML("afterbegin", `<span class="gb_hero_lotus" aria-hidden="true">${U}</span>`), (t = e.querySelector(".pfq_entry__image")) == null || t.insertAdjacentHTML("beforeend", Z));
   };
   C({ name: "HP goal blocks (replace Find what moves you)", dev: "YK" }), y("dywm_hp_goal_blocks");
@@ -969,13 +1007,13 @@
       this.init();
     }
     async init() {
-      if (await c("body"), document.querySelector(".gb_section")) return;
-      document.body.insertAdjacentHTML("afterbegin", `<style class="gb_style">${x}</style>`), H(), await c(f);
+      if (await d("body"), document.querySelector(".gb_section")) return;
+      document.body.insertAdjacentHTML("afterbegin", `<style class="gb_style">${x}</style>`), H(), await d(f);
       const n = u(f).elements[0];
       n.style.display = "none", n.insertAdjacentHTML("afterend", N()), this.bindAnalytics();
     }
     bindAnalytics() {
-      d('[data-gb-block="goals"]', "hp_goals_view", "Structured practice for every goal"), d('[data-gb-block="further"]', "hp_further_view", "Take your practice further"), document.querySelectorAll(".gb_goal").forEach(
+      c('[data-gb-block="goals"]', "hp_goals_view", "Structured practice for every goal"), c('[data-gb-block="further"]', "hp_further_view", "Take your practice further"), document.querySelectorAll(".gb_goal").forEach(
         (n) => n.addEventListener("click", () => {
           p("hp_goals_card_click", n.dataset.gbTitle || "", "click", "Structured practice for every goal");
         })
