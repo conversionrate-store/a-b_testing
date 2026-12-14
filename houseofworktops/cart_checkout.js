@@ -1872,8 +1872,6 @@ html[data-exp-step='payment'] [data-exp-columns] h1.text-2xl + p {
   padding-bottom: 8px;
 }
 
-/* The site reserves 420px inline while Stripe loads; our smaller inputs
-   leave that space empty once the form is in. */
 [data-exp-pay-body] div[style*='min-height']:has(.StripeElement iframe) {
   min-height: 0 !important;
 }
