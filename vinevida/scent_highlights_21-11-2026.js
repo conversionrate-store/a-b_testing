@@ -294,7 +294,7 @@ mark.vv-sh-quote {
       event_desc: e,
       event_type: t,
       event_loc: n
-    }), x(`Event: ${s} | ${e} | ${t} | ${n}`, "success");
+    }), b(`Event: ${s} | ${e} | ${t} | ${n}`, "success");
   }, p = (s) => new Promise((e) => {
     const t = document.querySelector(s);
     t && e(t);
@@ -386,7 +386,7 @@ mark.vv-sh-quote {
             "view",
             t
           ), a.disconnect();
-        }, i) : (x("Element is not fully visible", "warn"), clearTimeout(o));
+        }, i) : (b("Element is not fully visible", "warn"), clearTimeout(o));
       },
       { threshold: [r] }
     ), typeof s == "string") {
@@ -394,7 +394,7 @@ mark.vv-sh-quote {
       c && a.observe(c);
     } else
       a.observe(s);
-  }, x = (s, e = "info") => {
+  }, b = (s, e = "info") => {
     let t;
     switch (e) {
       case "info":
@@ -411,20 +411,18 @@ mark.vv-sh-quote {
         break;
     }
     console.log(`%c>>> ${s}`, `${t} font-size: 16px; font-weight: 600`);
-  }, k = "https://conversionratestore.github.io/projects/vinevida/scent_highlights/data/", j = () => {
+  }, k = "https://ab.conversionrate.store/vinevida/scent_highlights/data.json", j = () => {
     try {
-      return localStorage.getItem("vv_sh_data_base") || k;
+      return localStorage.getItem("vv_sh_data_url") || k;
     } catch {
       return k;
     }
-  }, z = async (s) => {
-    try {
-      const e = await fetch(`${j()}${s}.json`);
-      return e.ok ? await e.json() : null;
-    } catch {
-      return null;
-    }
-  }, I = "https://stamped.io/api/widget?apiKey=pubkey-AMId1Q0ynJ4NUMIEt1weDy24TF89z2&storeUrl=vinevida.myshopify.com", $ = 100, R = async (s) => {
+  };
+  let z = null;
+  const R = () => z ?? (z = fetch(j()).then((s) => s.ok ? s.json() : null).catch(() => null)), D = async (s) => {
+    var e;
+    return ((e = await R()) == null ? void 0 : e[s]) ?? null;
+  }, I = "https://stamped.io/api/widget?apiKey=pubkey-AMId1Q0ynJ4NUMIEt1weDy24TF89z2&storeUrl=vinevida.myshopify.com", $ = 100, O = async (s) => {
     const e = /* @__PURE__ */ new Map(), t = async (i) => {
       const r = await fetch(`${I}&productId=${s}&page=${i}&take=${$}`);
       if (!r.ok) throw new Error(`Stamped ${r.status}`);
@@ -435,7 +433,7 @@ mark.vv-sh-quote {
     }, n = await t(1);
     for (let i = 2; i <= Math.ceil(n / $); i++) await t(i);
     return e;
-  }, B = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }, v = (s) => s.replace(/[&<>"']/g, (e) => B[e]), D = (s) => v(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"), _ = {
+  }, P = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }, v = (s) => s.replace(/[&<>"']/g, (e) => P[e]), F = (s) => v(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"), _ = {
     flask: (
       /* HTML */
       `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -484,13 +482,13 @@ mark.vv-sh-quote {
     </p>
   </div>
 `
-  ), O = (s) => [1, 2, 3, 4].map((e) => `<i class="vv-sh-scent__seg${e <= s ? " vv-sh-scent__seg--on" : ""}"></i>`).join(""), P = (s) => {
+  ), B = (s) => [1, 2, 3, 4].map((e) => `<i class="vv-sh-scent__seg${e <= s ? " vv-sh-scent__seg--on" : ""}"></i>`).join(""), V = (s) => {
     var t;
     const e = [
       s.intensity && /* HTML */
       `<div class="vv-sh-scent__intensity">
         <b>Intensity:</b>
-        <span class="vv-sh-scent__meter" aria-hidden="true">${O(s.intensity.level)}</span>
+        <span class="vv-sh-scent__meter" aria-hidden="true">${B(s.intensity.level)}</span>
         <span>${v(s.intensity.label)}</span>
       </div>`,
       ((t = s.notes) == null ? void 0 : t.length) && /* HTML */
@@ -501,7 +499,7 @@ mark.vv-sh-quote {
       `<a href="#" class="vv-sh-scent__usage">${_.flask}<span>Usage rates</span></a>`
     ].filter(Boolean);
     return e.length ? `<div class="vv-sh-scent">${e.join("")}</div>` : "";
-  }, F = { positive: _.check, negative: _.minus, none: "" }, y = (s, e) => s.map(
+  }, N = { positive: _.check, negative: _.minus, none: "" }, y = (s, e) => s.map(
     (t) => (
       /* HTML */
       `<button
@@ -510,14 +508,14 @@ mark.vv-sh-quote {
           data-aspect="${v(t.aspect)}"
           aria-pressed="${t.aspect === e}"
         >
-          ${F[t.marker]}<span>${v(t.aspect)} (${t.mentions})</span>
+          ${N[t.marker]}<span>${v(t.aspect)} (${t.mentions})</span>
         </button>`
     )
-  ).join(""), V = (s) => (
+  ).join(""), U = (s) => (
     /* HTML */
     `Viewing ${s.from === s.to ? `${s.from}` : `${s.from}–${s.to}`} of ${s.total} review${s.total === 1 ? "" : "s"} mentioning
     <b>“${v(s.aspect)}”</b> <a href="#" class="vv-sh-reviews__clear">Clear</a>`
-  ), N = (s, e) => {
+  ), K = (s, e) => {
     if (e <= 1) return "";
     const t = (i, r, a) => `<a href="#" data-vv-page="${i}" role="button" aria-label="${a}">${r}</a>`, n = Array.from({ length: e }, (i, r) => r + 1).map(
       (i) => `<li class="page${i === s ? " active" : ""}">${t(i, String(i), `Page ${i}`)}</li>`
@@ -534,12 +532,12 @@ mark.vv-sh-quote {
     </li>
   </ul>`
     );
-  }, K = (s) => (
+  }, Y = (s) => (
     /* HTML */
     `
   <div class="vv-sh-reviews">
     ${s.summary ? `<div class="vv-sh-reviews__summary">
-          <p class="vv-sh-reviews__text">${D(s.summary)}</p>
+          <p class="vv-sh-reviews__text">${F(s.summary)}</p>
           <p class="vv-sh-reviews__note">This summary was created with AI from the text of customer reviews.</p>
         </div>` : ""}
     ${s.tags.length ? `<div class="vv-sh-reviews__tags">${y(s.tags, null)}</div>` : ""}
@@ -548,7 +546,7 @@ mark.vv-sh-quote {
     <div class="vv-sh-reviews__pages"></div>
   </div>
 `
-  ), U = (s) => (
+  ), Z = (s) => (
     /* HTML */
     `
   <div class="vv-sh-dots">
@@ -560,22 +558,22 @@ mark.vv-sh-quote {
   ), q = (s) => {
     const [e, t, n] = s.split("/").map(Number);
     return new Date(n, e - 1, t).getTime() || 0;
-  }, Y = (s) => {
+  }, J = (s) => {
     const { available: e, sort: t, perPage: n = 5 } = s, i = s.ids.filter((d) => e.has(d)), r = (d) => e.get(d);
     t === "recent" && i.sort((d, u) => q(r(u).date) - q(r(d).date)), t === "highest" && i.sort((d, u) => r(u).rating - r(d).rating), t === "lowest" && i.sort((d, u) => r(d).rating - r(u).rating);
     const a = i.length, o = Math.max(1, Math.ceil(a / n)), c = Math.min(Math.max(1, s.page), o), h = (c - 1) * n, l = i.slice(h, h + n);
     return { ids: l, page: c, pages: o, total: a, from: a ? h + 1 : 0, to: h + l.length };
-  }, Z = (s, e) => {
+  }, W = (s, e) => {
     if (!e) return null;
     const t = s.indexOf(e);
     return t < 0 ? null : [s.slice(0, t), e, s.slice(t + e.length)];
   };
   E({ name: "Vinevida Scent Highlights", dev: "YK" });
-  const J = (s) => new Promise((e) => setTimeout(e, s)), W = () => document.readyState === "loading" ? new Promise((s) => document.addEventListener("DOMContentLoaded", s, { once: !0 })) : Promise.resolve(), C = (s, e) => [...document.querySelectorAll(s)].find((t) => {
+  const X = (s) => new Promise((e) => setTimeout(e, s)), G = () => document.readyState === "loading" ? new Promise((s) => document.addEventListener("DOMContentLoaded", s, { once: !0 })) : Promise.resolve(), C = (s, e) => [...document.querySelectorAll(s)].find((t) => {
     var n;
     return ((n = t.textContent) == null ? void 0 : n.trim()) === e;
-  }), f = "vinevida_scent_highlights", m = (s, e = "") => w(`${f}_${s}`, e, "click", f), b = (s, e) => s && H(s, `${f}_${e}`, f), T = { recent: "recent", "highest-rating": "highest", "lowest-rating": "lowest" }, X = (s) => s.replace(/\s+/g, " ").trim();
-  class G {
+  }), f = "vinevida_scent_highlights", m = (s, e = "") => w(`${f}_${s}`, e, "click", f), x = (s, e) => s && H(s, `${f}_${e}`, f), T = { recent: "recent", "highest-rating": "highest", "lowest-rating": "lowest" }, Q = (s) => s.replace(/\s+/g, " ").trim();
+  class ee {
     constructor() {
       this.productId = "", this.selected = null, this.page = 1, this.sort = null, this.cards = null, this.observing = !1, this.summaryTracked = !1, this.profileHeading = () => C("#tab1 h2", "Scent Profile"), this.usageCard = () => {
         var e;
@@ -586,7 +584,7 @@ mark.vv-sh-quote {
       await p("body"), A("body").elements[0].insertAdjacentHTML("beforeend", `<style class="crs_vv_sh">${M}</style>`);
       const e = await this.product();
       if ((e == null ? void 0 : e.type) !== "Fragrance Oils") return;
-      const t = await z(String(e.id));
+      const t = await D(String(e.id));
       t && (this.data = t, this.productId = String(e.id), this.bindEvents(), this.insertPanel(), this.insertReviews(), this.insertDots(), await this.insertScent(), this.keepAppstleAligned());
     }
     // ---------- mobile gallery: dots instead of thumbnails (CSS shows them at <= 768 px only) ----------
@@ -597,7 +595,7 @@ mark.vv-sh-quote {
         (r) => r.dataset.mediaId ?? ""
       );
       if (n.length < 2) return;
-      t.insertAdjacentHTML("afterend", U(n));
+      t.insertAdjacentHTML("afterend", Z(n));
       const i = () => {
         var a;
         const r = (a = e.querySelector(".product-gallery__carousel-item.is-selected")) == null ? void 0 : a.dataset.mediaId;
@@ -622,7 +620,7 @@ mark.vv-sh-quote {
       const e = document.querySelector("#stamped-reviews-tab");
       if (!e || (n = e.firstElementChild) != null && n.classList.contains("vv-sh-reviews")) return;
       const t = e.querySelector(":scope > .vv-sh-reviews");
-      t ? e.prepend(t) : (e.insertAdjacentHTML("afterbegin", K(this.data.highlights)), this.summaryTracked || (this.summaryTracked = !0, b(e.querySelector(".vv-sh-reviews__summary, .vv-sh-reviews__tags"), "view_summary")), this.selected && this.renderFiltered());
+      t ? e.prepend(t) : (e.insertAdjacentHTML("afterbegin", Y(this.data.highlights)), this.summaryTracked || (this.summaryTracked = !0, x(e.querySelector(".vv-sh-reviews__summary, .vv-sh-reviews__tags"), "view_summary")), this.selected && this.renderFiltered());
     }
     idsFor(e) {
       var n;
@@ -636,7 +634,7 @@ mark.vv-sh-quote {
         const n = document.querySelector(".vv-sh-reviews"), i = n == null ? void 0 : n.querySelector(".vv-sh-reviews__tags");
         i && (i.innerHTML = y(this.data.highlights.tags, e));
         const r = n == null ? void 0 : n.querySelector(".vv-sh-reviews__viewing");
-        r && !r.textContent && (r.textContent = "Loading reviews…"), this.cards ?? (this.cards = R(this.productId).catch(() => (this.cards = null, /* @__PURE__ */ new Map())));
+        r && !r.textContent && (r.textContent = "Loading reviews…"), this.cards ?? (this.cards = O(this.productId).catch(() => (this.cards = null, /* @__PURE__ */ new Map())));
         const a = await this.cards;
         if (this.selected !== e) return;
         a.size || (this.selected = null);
@@ -661,15 +659,15 @@ mark.vv-sh-quote {
           const u = o.get(d);
           return [d, { rating: Number(u.dataset.rating), date: ((L = u.querySelector(".created")) == null ? void 0 : L.textContent) ?? "" }];
         })
-      ), l = Y({ ids: c, available: h, page: this.page, sort: this.sort });
-      this.page = l.page, i.innerHTML = V({ from: l.from, to: l.to, total: l.total, aspect: n }), r.replaceChildren(...l.ids.map((d) => this.markedCard(o.get(d), d, n))), a.innerHTML = N(l.page, l.pages);
+      ), l = J({ ids: c, available: h, page: this.page, sort: this.sort });
+      this.page = l.page, i.innerHTML = U({ from: l.from, to: l.to, total: l.total, aspect: n }), r.replaceChildren(...l.ids.map((d) => this.markedCard(o.get(d), d, n))), a.innerHTML = K(l.page, l.pages);
     }
     // A copy of the Stamped card with the quote for this aspect in <mark>.
     markedCard(e, t, n) {
       var c, h;
       const i = e.cloneNode(!0);
       i.removeAttribute("id"), i.querySelectorAll("img[data-src]").forEach((l) => l.src = l.dataset.src);
-      const r = ((h = (c = this.data.highlights.mentions[t]) == null ? void 0 : c.find((l) => l.aspect === n)) == null ? void 0 : h.quote) ?? "", a = i.querySelector(".stamped-review-content-body"), o = a && Z(X(a.textContent ?? ""), r);
+      const r = ((h = (c = this.data.highlights.mentions[t]) == null ? void 0 : c.find((l) => l.aspect === n)) == null ? void 0 : h.quote) ?? "", a = i.querySelector(".stamped-review-content-body"), o = a && W(Q(a.textContent ?? ""), r);
       if (a && o) {
         const l = document.createElement("mark");
         l.className = "vv-sh-quote", l.textContent = o[1], a.replaceChildren(o[0], l, o[2]);
@@ -697,7 +695,7 @@ mark.vv-sh-quote {
       for (let t = 0; t < 150; t++) {
         const n = (e = window.ShopifyAnalytics) == null ? void 0 : e.meta;
         if (n != null && n.page) return n.product;
-        await J(100);
+        await X(100);
       }
     }
     async insertPanel() {
@@ -707,7 +705,7 @@ mark.vv-sh-quote {
       const t = await p(".product-meta"), n = await p("#pdp-review-stars");
       if (document.querySelector(".vv-sh-panel")) return;
       const i = t.querySelector(".vv-sh-scent");
-      i ? i.insertAdjacentHTML("beforebegin", S(e)) : t.insertAdjacentHTML("beforeend", S(e)), document.querySelector(".vv-sh-panel__rating").append(n), b(document.querySelector(".vv-sh-panel"), "view_panel");
+      i ? i.insertAdjacentHTML("beforebegin", S(e)) : t.insertAdjacentHTML("beforeend", S(e)), document.querySelector(".vv-sh-panel__rating").append(n), x(document.querySelector(".vv-sh-panel"), "view_panel");
     }
     // Inserted as soon as .product-meta exists (no wait for DOMContentLoaded, so the buy box doesn't jump late).
     // The link targets live further down the page: links whose target is missing are removed once it is parsed.
@@ -715,14 +713,14 @@ mark.vv-sh-quote {
       var i, r;
       const e = await p(".product-meta");
       if (document.querySelector(".vv-sh-scent")) return;
-      const t = P({
+      const t = V({
         intensity: this.data.intensity,
         notes: this.data.notes
       });
       if (!t) return;
       e.insertAdjacentHTML("beforeend", t);
       const n = e.querySelector(".vv-sh-scent");
-      b(n, "view_scent"), await W(), this.profileHeading() || (i = n.querySelector(".vv-sh-scent__profile")) == null || i.remove(), this.usageCard() || (r = n.querySelector(".vv-sh-scent__usage")) == null || r.remove(), n.children.length || n.remove();
+      x(n, "view_scent"), await G(), this.profileHeading() || (i = n.querySelector(".vv-sh-scent__profile")) == null || i.remove(), this.usageCard() || (r = n.querySelector(".vv-sh-scent__usage")) == null || r.remove(), n.children.length || n.remove();
     }
     bindEvents() {
       document.addEventListener("click", (e) => {
@@ -757,6 +755,6 @@ mark.vv-sh-quote {
       window.scrollTo({ top: i ? n - t.offsetHeight : n, behavior: "smooth" });
     }
   }
-  new G();
+  new ee();
 })();
 //# sourceMappingURL=index.js.map
