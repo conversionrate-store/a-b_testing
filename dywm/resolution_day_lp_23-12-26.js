@@ -75,7 +75,11 @@
       e([Math.floor(s / 1440), Math.floor(s % 1440 / 60), s % 60]);
     }, a = window.setInterval(i, 1e3);
     i();
-  }, N = `.rdb {
+  }, N = `.rdb:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.rdb {
   position: relative;
   display: flex;
   align-items: center;
@@ -295,6 +299,9 @@
   margin: 0;
   padding: 0 !important;
   background: none !important;
+}
+.rd_root :focus:not(:focus-visible) {
+  outline: none;
 }
 .rd_root [data-rd-price] {
   visibility: hidden;
