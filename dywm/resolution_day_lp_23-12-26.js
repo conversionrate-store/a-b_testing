@@ -75,7 +75,7 @@
       e([Math.floor(s / 1440), Math.floor(s % 1440 / 60), s % 60]);
     }, a = window.setInterval(i, 1e3);
     i();
-  }, N = `.rdb:focus:not(:focus-visible) {
+  }, z = `.rdb:focus:not(:focus-visible) {
   outline: none;
 }
 
@@ -173,7 +173,7 @@
     letter-spacing: 0.5px;
   }
 }
-`, z = "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='231'%20height='32'%20viewBox='0%200%20231%2032'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20id='Tag%20shape'%20d='M12%200H227C229.2%200%20231%201.8%20231%204V28C231%2030.2%20229.2%2032%20227%2032H12L0%2016L12%200Z'%20fill='%23FAA900'/%3e%3c/svg%3e", q = "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='177'%20height='28'%20viewBox='0%200%20177%2028'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20id='Tag%20shape'%20d='M11%200H173C175.2%200%20177%201.8%20177%204V24C177%2026.2%20175.2%2028%20173%2028H11L0%2014L11%200Z'%20fill='%23FAA900'/%3e%3c/svg%3e", O = "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='8'%20height='8'%20viewBox='0%200%208%208'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3ccircle%20id='Hole'%20cx='4'%20cy='4'%20r='4'%20fill='%232B3635'/%3e%3c/svg%3e", $ = {
+`, N = "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='231'%20height='32'%20viewBox='0%200%20231%2032'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20id='Tag%20shape'%20d='M12%200H227C229.2%200%20231%201.8%20231%204V28C231%2030.2%20229.2%2032%20227%2032H12L0%2016L12%200Z'%20fill='%23FAA900'/%3e%3c/svg%3e", q = "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='177'%20height='28'%20viewBox='0%200%20177%2028'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20id='Tag%20shape'%20d='M11%200H173C175.2%200%20177%201.8%20177%204V24C177%2026.2%20175.2%2028%20173%2028H11L0%2014L11%200Z'%20fill='%23FAA900'/%3e%3c/svg%3e", O = "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='8'%20height='8'%20viewBox='0%200%208%208'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3ccircle%20id='Hole'%20cx='4'%20cy='4'%20r='4'%20fill='%232B3635'/%3e%3c/svg%3e", $ = {
     USD: { symbol: "$", yearly: 108.99 },
     CAD: { symbol: "CA$", yearly: 152.5 },
     EUR: { symbol: "€", yearly: 105.1 },
@@ -216,7 +216,7 @@
   <a class="rdb" href="${L}">
     <span class="rdb__text">RESOLUTION DAY OFFER</span>
     <span class="rdb__tag">
-      <img class="rdb__shape rdb__shape--d" src="${z}" alt="" /><img class="rdb__shape rdb__shape--m" src="${q}" alt="" />
+      <img class="rdb__shape rdb__shape--d" src="${N}" alt="" /><img class="rdb__shape rdb__shape--m" src="${q}" alt="" />
       <img class="rdb__hole" src="${O}" alt="" />
       <span>ANNUAL PLAN −25%</span>
     </span>
@@ -229,7 +229,7 @@
     async init() {
       const e = await m("header.o-page__header");
       if (document.querySelector(".rdb")) return;
-      document.head.insertAdjacentHTML("beforeend", `<style class="rdb_style">${N}</style>`), e.insertAdjacentHTML("beforebegin", W());
+      document.head.insertAdjacentHTML("beforeend", `<style class="rdb_style">${z}</style>`), e.insertAdjacentHTML("beforebegin", W());
       const t = e.previousElementSibling;
       F(t), t.addEventListener("click", () => c(Z, "Banner", "click", window.location.pathname));
       const i = v();
@@ -668,6 +668,9 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  align-self: center;
+  width: 100%;
+  max-width: 560px;
   padding: 0 24px;
 }
 .rd_card__body:first-child {
@@ -705,6 +708,7 @@
     padding: 12px 16px;
   }
   .rd_card__body {
+    max-width: 390px;
     padding: 0 16px;
   }
   .rd_card .rd_btn {
@@ -729,8 +733,18 @@
   font: 700 16px/28px "DM Sans", sans-serif;
   color: #007170;
 }
+@media (min-width: 769px) {
+  .rd_price {
+    margin-right: 16px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1160px) {
+  .rd_price {
+    margin-right: 64px;
+  }
+}
 .rd_long .rd_price {
-  margin-right: 96px;
+  margin-right: 110px;
 }
 .rd_long .rd_price s,
 .rd_long .rd_price b {
@@ -1652,9 +1666,14 @@
     margin: 0 -8px;
   }
 }
+@media (max-width: 374px) {
+  .rd_stack {
+    --s: 0.58;
+  }
+}
 @media (max-width: 359px) {
   .rd_stack {
-    --s: 0.54;
+    --s: 0.5;
   }
 }
 
@@ -2337,6 +2356,23 @@ li:first-child .rd_line__icon {
   }
 }
 
+@media (max-width: 389px) {
+  .rd_price {
+    column-gap: 8px;
+  }
+}
+@media (max-width: 374px) {
+  .rd_price strong {
+    font-size: 34px;
+  }
+  .rd_long .rd_price s,
+  .rd_long .rd_price b {
+    font-size: 12px;
+  }
+  .rd_long .rd_price strong {
+    font-size: 21px;
+  }
+}
 @media (max-width: 359px) {
   .rd_timer__row {
     gap: 4px;
@@ -2349,10 +2385,10 @@ li:first-child .rd_line__icon {
     font-size: 12px;
   }
   .rd_price strong {
-    font-size: 32px;
+    font-size: 28px;
   }
   .rd_long .rd_price strong {
-    font-size: 18px;
+    font-size: 17px;
   }
   .rd_disc {
     right: 6px;
@@ -2398,7 +2434,7 @@ li:first-child .rd_line__icon {
     ["2–90", E2, "minutes per class"],
     ["90+", V2, "programs and challenges"],
     ["Any time", $2, "on web, app and TV"]
-  ], Y2 = ["Hatha", "Vinyasa", "Yin", "Restorative", "Pilates", "Meditation"], N2 = [l.work, l.serenity, l.mindfulness], z2 = [
+  ], Y2 = ["Hatha", "Vinyasa", "Yin", "Restorative", "Pilates", "Meditation"], z2 = [l.work, l.serenity, l.mindfulness], N2 = [
     ["I honestly don't know what I would do without DoYogaWithMe.", "Kristin Fields"],
     ["You have great content and amazing teachers. I haven't done a class that I haven't enjoyed.", "Molly"],
     ["Oh my goodness it is so hard to pick a favorite teacher.", "Betse Lyons"],
@@ -2560,7 +2596,7 @@ li:first-child .rd_line__icon {
     </div>
     <div class="rd_classes__box">
       ${r(c2, "rd_classes__bg")}
-      <div class="rd_stack">${N2.map(G2).join("")}</div>
+      <div class="rd_stack">${z2.map(G2).join("")}</div>
       <div class="rd_classes__more"><p>+ 1,195 more classes</p>${C("classes")}</div>
       ${M(3)}
     </div>
@@ -2575,7 +2611,7 @@ li:first-child .rd_line__icon {
           <div>${A}<p>Rated by <strong>15,000+</strong> customers</p></div>
         </div>
         <ul class="rd_reviews__list">
-          ${z2.map(
+          ${N2.map(
     ([n, e]) => `
             <li>
               <span class="rd_ava">${r(f2)}</span>
