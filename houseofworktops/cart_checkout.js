@@ -63,7 +63,82 @@ html[data-exp-page] .exp-link {
   overflow: hidden;
   visibility: hidden;
 }
-`,o=[],s=!1,c=()=>{s=!1;for(let e of o)try{e()}catch(e){console.error(`[exp] task failed`,e)}},l=()=>{s||(s=!0,requestAnimationFrame(c))},u=!1,d=e=>{o.push(e),u||(u=!0,new MutationObserver(l).observe(document.documentElement,{childList:!0,subtree:!0,characterData:!0})),l()},f=l,p=e=>{let t=document.createElement(`style`);t.textContent=e,document.head.appendChild(t)},m=(e,t,n=``)=>{e&&e.getAttribute(t)!==n&&e.setAttribute(t,n)},h=(e,t)=>{e?.hasAttribute(t)&&e.removeAttribute(t)},g=e=>m(e,`data-exp-hide`),_=(e,t)=>{e&&e.textContent!==t&&(e.textContent=t)},v=(e,t)=>{if(!e)return;let n=Array.from(e.childNodes).find(e=>e.nodeType===Node.TEXT_NODE&&e.textContent?.trim());n&&n.textContent!==t&&(n.textContent=t)},y=(e,t,n=document)=>Array.from(n.querySelectorAll(e)).reverse().find(e=>{let n=e.textContent?.trim()??``;return typeof t==`string`?n===t:t.test(n)}),b=e=>{let t=document.createElement(`template`);return t.innerHTML=e.trim(),t.content.firstElementChild},ee=[`contact`,`shipping`,`payment`],x=()=>{let e=location.pathname.replace(/\/+$/,``);return e===`/basket`?`basket`:e===`/checkout`?`checkout`:null},S=()=>{if(x()!==`checkout`)return null;let e=new URLSearchParams(location.search).get(`step`);return e&&ee.includes(e)?e:`contact`},C=()=>{let e=document.documentElement,t=x(),n=S();t?e.dataset.expPage=t:delete e.dataset.expPage,n?e.dataset.expStep=n:delete e.dataset.expStep},te=e=>{let t=location.href,n=()=>{location.href!==t&&(t=location.href,e())};for(let e of[`pushState`,`replaceState`]){let t=history[e];history[e]=function(...e){let r=t.apply(this,e);return n(),r}}window.addEventListener(`popstate`,n)},w=()=>document.querySelector(`[data-exp-columns] form:not(:has([name="promoCode"]))`),ne=`/* Basket header (designs 4102:2522, 4102:3136) */
+
+/* ---------- Estimated delivery (4571:717) and the info icon's text ---------- */
+.exp-estimate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--exp-muted);
+  font-size: 12px;
+  line-height: 13px;
+}
+
+/* "Free if you pick up from our warehouse" (4575:2046). */
+.exp-pickup-note {
+  flex: 0 0 100%;
+  color: var(--exp-muted);
+  font-size: 12px;
+  line-height: 13px;
+  text-align: left;
+}
+
+.exp-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-exp-tip='false'] .exp-tip__icon {
+  display: none;
+}
+
+.exp-tip__icon {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: help;
+}
+
+/* A larger target for fingers around the 12px icon. */
+.exp-tip__icon::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+.exp-tip__text {
+  position: absolute;
+  z-index: 30;
+  bottom: calc(100% + 8px);
+  left: -60px;
+  box-sizing: border-box;
+  width: 220px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--exp-text);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.exp-tip__icon:hover .exp-tip__text,
+.exp-tip__icon:focus .exp-tip__text {
+  visibility: visible;
+  opacity: 1;
+}
+`,o=[],s=!1,c=()=>{s=!1;for(let e of o)try{e()}catch(e){console.error(`[exp] task failed`,e)}},l=()=>{s||(s=!0,requestAnimationFrame(c))},u=!1,d=e=>{o.push(e),u||(u=!0,new MutationObserver(l).observe(document.documentElement,{childList:!0,subtree:!0,characterData:!0})),l()},f=l,p=e=>{let t=document.createElement(`style`);t.textContent=e,document.head.appendChild(t)},m=(e,t,n=``)=>{e&&e.getAttribute(t)!==n&&e.setAttribute(t,n)},h=(e,t)=>{e?.hasAttribute(t)&&e.removeAttribute(t)},g=e=>m(e,`data-exp-hide`),_=(e,t)=>{e&&e.textContent!==t&&(e.textContent=t)},v=(e,t)=>{if(!e)return;let n=Array.from(e.childNodes).find(e=>e.nodeType===Node.TEXT_NODE&&e.textContent?.trim());n&&n.textContent!==t&&(n.textContent=t)},y=(e,t,n=document)=>Array.from(n.querySelectorAll(e)).reverse().find(e=>{let n=e.textContent?.trim()??``;return typeof t==`string`?n===t:t.test(n)}),b=e=>{let t=document.createElement(`template`);return t.innerHTML=e.trim(),t.content.firstElementChild},x=e=>`£${e.toLocaleString(`en-GB`,{minimumFractionDigits:2,maximumFractionDigits:2})}`,S=(e,t)=>{if(!e)return;let n=e.nextElementSibling,r=n?.hasAttribute(`data-exp-instead`)?n:null;if(t===null){r?.remove(),r&&h(e,`data-exp-hide`);return}r||(r=document.createElement(e.tagName===`DATA`?`span`:e.tagName),r.className=e.className,r.setAttribute(`data-exp-instead`,``),e.after(r)),_(r,t),g(e)},ee=[`contact`,`shipping`,`payment`],C=()=>{let e=location.pathname.replace(/\/+$/,``);return e===`/basket`?`basket`:e===`/checkout`?`checkout`:null},w=()=>{if(C()!==`checkout`)return null;let e=new URLSearchParams(location.search).get(`step`);return e&&ee.includes(e)?e:`contact`},te=()=>{let e=document.documentElement,t=C(),n=w();t?e.dataset.expPage=t:delete e.dataset.expPage,n?e.dataset.expStep=n:delete e.dataset.expStep},ne=e=>{let t=location.href,n=()=>{location.href!==t&&(t=location.href,e())};for(let e of[`pushState`,`replaceState`]){let t=history[e];history[e]=function(...e){let r=t.apply(this,e);return n(),r}}window.addEventListener(`popstate`,n)},T=()=>document.querySelector(`[data-exp-columns] form:not(:has([name="promoCode"]))`),E=(e,t,n=30)=>{let r=e&&Object.keys(e).find(e=>e.startsWith(`__reactFiber$`)),i=r?e[r]:null;for(let e=0;i&&e<n;e++,i=i.return){let e=i.memoizedProps;if(e&&typeof e==`object`&&t.every(t=>e[t]!==void 0))return e}},re=28,ie=25,ae=15,oe=14,se=3,D=`exp-alt6-last-quote`,ce=1500,O=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i,k=e=>oe*(Math.min(Math.max(e,1),se)-1),A=e=>{let t=(e??``).trim().toUpperCase().replace(/\s+/g,``);return O.test(t)?`${t.slice(0,-3)} ${t.slice(-3)}`:null},le=()=>{let e=document.querySelector(`#postalCode`),t=document.querySelector(`[data-exp-lookup] input[name="postcode"]`);if(e)return A(e.value.trim()?e.value:t?.value)},ue=e=>{let t=e?.variant;if(t?.attributes?.some(e=>e?.attribute?.slug===`is-accessory`&&e.values?.some(e=>e?.boolean===!0)))return`plinth-upstand-splashback`;let n=t?.product;if(/upstand|splash-?back|plinth/i.test([n?.category?.slug,n?.slug,n?.name].join(` `)))return`plinth-upstand-splashback`;let r=n?.productType?.metadata?.find(e=>e?.key===`shipping_group`)?.value;return[`worktop`,`plinth-upstand-splashback`,`accessory`].includes(r)?r:null},j=()=>{let e=[];if(C()===`basket`)document.querySelectorAll(`[data-testid="CartProductList"] article`).forEach(t=>{let n=E(t,[`line`],5)?.line,r=t.querySelector(`button[aria-label="Decrease quantity"] + div`)?.textContent;e.push({group:ue(n),quantity:parseInt(r??``,10)||n?.quantity||1})});else for(let t of M()?.lines??[])e.push({group:ue(t),quantity:t.quantity});let t=e.reduce((e,t)=>e+(t.group===`worktop`?t.quantity:0),0);if(!t&&e.some(e=>e.group===null))return{group:null,worktops:t};let n=t=>e.some(e=>e.group===t);return{group:n(`worktop`)?`worktop`:n(`plinth-upstand-splashback`)?`plinth-upstand-splashback`:n(`accessory`)?`accessory`:null,worktops:t}},M=()=>E(document.querySelector(`main dl`)??document.querySelector(`main main`),[`checkout`])?.checkout,de=e=>e.worktops?re+k(e.worktops):e.group===`plinth-upstand-splashback`?ie:e.group===`accessory`?ae:null,N=new Map,P=(e,t)=>`${e}|${t}`,fe=e=>typeof e==`string`?e.replace(`,`,``).trim():``,pe=(e,t,n)=>{let r=parseFloat(/[\d,]+(?:\.\d+)?/.exec(n?.priceLabel??``)?.[0].replace(/,/g,``)??``),i=n?.status===`ok`;(i?Number.isNaN(r):n?.status!==`not-deliverable`)||(N.set(P(e,t),{price:i?r:null,date:fe(n.deliveryDateLabel)}),f())},me=e=>{let t=e.split(`
+`).find(e=>e.startsWith(`1:{`));return t?JSON.parse(t.slice(2)):null},F=window.fetch,he=()=>{window.fetch=function(...e){let t=F.apply(this,e);try{let n=e[1]?.body,r=typeof n==`string`&&n.length<200?/^\["([^"]+)",\{"shippingGroup":"([^"]+)"\}\]$/.exec(n):null,i=r&&A(r[1]);r&&i&&t.then(e=>e.clone().text()).then(e=>pe(i,r[2],me(e))).catch(()=>{})}catch{}return t}},ge=null,_e=()=>ge??=(async()=>{let e=new Set([...Array.from(document.scripts,e=>e.src),...performance.getEntriesByType(`resource`).map(e=>e.name)].filter(e=>e.startsWith(location.origin)&&/\/_next\/static\/.*\.js/.test(e)));return(await Promise.all(Array.from(e,async e=>{try{let t=await(await F(e,{cache:`force-cache`})).text();return/createServerReference\)\("([0-9a-f]{20,})"[^)]{0,120}"checkPostcodeDelivery"/.exec(t)?.[1]??null}catch{return null}}))).find(Boolean)??null})(),ve=async(e,t)=>{try{let n=await _e();if(!n||N.has(P(e,t)))return;let r=await F(location.href,{method:`POST`,headers:{"Next-Action":n,Accept:`text/x-component`,"Content-Type":`text/plain;charset=UTF-8`},body:JSON.stringify([e,{shippingGroup:t}])});r.ok&&pe(e,t,me(await r.text()))}catch{}},ye=new Set,be=(e,t)=>{if(!t.group)return;let n=P(e,t.group),r=N.get(n);if(!r){ye.has(n)||(ye.add(n),setTimeout(()=>!N.has(n)&&ve(e,t.group),ce));return}return r.price===null?null:(t.group===`worktop`&&xe(r.price),{price:r.price+(t.group===`worktop`?k(t.worktops):0),date:r.date})},xe=e=>{try{sessionStorage.getItem(D)!==String(e)&&sessionStorage.setItem(D,String(e))}catch{}},Se=(e,t)=>{let n=NaN;try{n=parseFloat(sessionStorage.getItem(D)??``)}catch{return null}if(!t.worktops||![1,2,3].some(t=>n+k(t)===e))return null;let r=n+k(t.worktops);return r===e?null:r},Ce=`/* Basket header (designs 4102:2522, 4102:3136) */
 .exp-header {
   position: relative;
   z-index: 40;
@@ -191,14 +266,14 @@ html[data-exp-page='checkout'] [data-exp-checkout-header] img {
     width: 98px;
   }
 }
-`,T=`exp_checkout_`,E=(t,n,r)=>e(T+t,n,`click`,r),D=new Set,O=(e,t,n,i)=>{let a=`${t}|${i}`;D.has(a)||(D.add(a),r(e,T+t,i,n))},re=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m0 0 4.5-4.5M3 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,k=`<p class="exp-header__login">Already have an account? <a href="/login">Login</a></p>`,ie=class{constructor(){p(ne),d(()=>this.basket()),d(()=>this.checkout())}basket(){if(x()!==`basket`)return;let e=document.querySelector(`#storefront-header`)?.parentElement;if(e){if(g(e),!document.querySelector(`.exp-header`)){let t=document.querySelector(`#storefront-header a[href="/"] img`),n=b(`
+`,I=`exp_checkout_`,L=(t,n,r)=>e(I+t,n,`click`,r),R=new Set,z=(e,t,n,i)=>{let a=`${t}|${i}`;R.has(a)||(R.add(a),r(e,I+t,i,n))},we=(t,n,r)=>{let i=`${t}|${r}`;R.has(i)||(R.add(i),e(I+t,n,`view`,r))},Te=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m0 0 4.5-4.5M3 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,Ee=`<p class="exp-header__login">Already have an account? <a href="/login">Login</a></p>`,De=class{constructor(){p(Ce),d(()=>this.basket()),d(()=>this.checkout())}basket(){if(C()!==`basket`)return;let e=document.querySelector(`#storefront-header`)?.parentElement;if(e){if(g(e),!document.querySelector(`.exp-header`)){let t=document.querySelector(`#storefront-header a[href="/"] img`),n=b(`
         <header class="exp-header">
           <div class="exp-container exp-header__row">
-            <a class="exp-header__back" href="/products">${re}<span class="exp-header__back-full">Continue shopping</span><span class="exp-header__back-short">Go back</span></a>
+            <a class="exp-header__back" href="/products">${Te}<span class="exp-header__back-full">Continue shopping</span><span class="exp-header__back-short">Go back</span></a>
             <a class="exp-header__logo" href="/" aria-label="House of Worktops"></a>
-            <div class="exp-header__right">${k}<a class="exp-header__login-short" href="/login">Login</a></div>
+            <div class="exp-header__right">${Ee}<a class="exp-header__login-short" href="/login">Login</a></div>
           </div>
-        </header>`);t&&n.querySelector(`.exp-header__logo`).appendChild(t.cloneNode(!0)),n.addEventListener(`click`,e=>{let t=e.target.closest(`a`);t&&(t.matches(`.exp-header__back`)?E(`continue_shopping`,`Continue shopping`,`Header`):t.matches(`.exp-header__logo`)?this.proxyLogo(e):t.getAttribute(`href`)===`/login`&&E(`login`,`Login`,`Header`))}),e.before(n)}g(document.querySelector(`main section a[href="/products"]`)?.parentElement)}}proxyLogo(e){if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=document.querySelector(`header#storefront-header a[aria-label="Homepage"]`);t&&(e.preventDefault(),t.click())}checkout(){if(x()!==`checkout`)return;let e=document.querySelector(`main > div > header`),t=e?.querySelector(`a[href^="tel:"]`)?.closest(`div`);if(!(!e||!t)&&(g(t),m(e,`data-exp-checkout-header`),!e.querySelector(`.exp-header__login`))){let e=b(k);e.querySelector(`a`).addEventListener(`click`,()=>E(`login`,`Login`,`Header`)),t.after(e)}}},ae=`.exp-footer {
+        </header>`);t&&n.querySelector(`.exp-header__logo`).appendChild(t.cloneNode(!0)),n.addEventListener(`click`,e=>{let t=e.target.closest(`a`);t&&(t.matches(`.exp-header__back`)?L(`continue_shopping`,`Continue shopping`,`Header`):t.matches(`.exp-header__logo`)?this.proxyLogo(e):t.getAttribute(`href`)===`/login`&&L(`login`,`Login`,`Header`))}),e.before(n)}g(document.querySelector(`main section a[href="/products"]`)?.parentElement)}}proxyLogo(e){if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=document.querySelector(`header#storefront-header a[aria-label="Homepage"]`);t&&(e.preventDefault(),t.click())}checkout(){if(C()!==`checkout`)return;let e=document.querySelector(`main > div > header`),t=e?.querySelector(`a[href^="tel:"]`)?.closest(`div`);if(!(!e||!t)&&(g(t),m(e,`data-exp-checkout-header`),!e.querySelector(`.exp-header__login`))){let e=b(Ee);e.querySelector(`a`).addEventListener(`click`,()=>L(`login`,`Login`,`Header`)),t.after(e)}}},Oe=`.exp-footer {
   background: #fff;
 }
 
@@ -234,12 +309,12 @@ html[data-exp-page='checkout'] [data-exp-checkout-header] img {
     display: inline;
   }
 }
-`,oe=class{constructor(){p(ae),d(()=>this.mount())}mount(){if(!x())return;let e=document.querySelector(`footer`);if(e){if(g(e),x()===`basket`){let t=document.querySelector(`main`)?.nextElementSibling;for(;t&&t!==e;)t.classList.contains(`exp-footer`)||g(t),t=t.nextElementSibling}if(!document.querySelector(`.exp-footer`)){let t=new Date().getFullYear();e.before(b(`
+`,ke=class{constructor(){p(Oe),d(()=>this.mount())}mount(){if(!C())return;let e=document.querySelector(`footer`);if(e){if(g(e),C()===`basket`){let t=document.querySelector(`main`)?.nextElementSibling;for(;t&&t!==e;)t.classList.contains(`exp-footer`)||g(t),t=t.nextElementSibling}if(!document.querySelector(`.exp-footer`)){let t=new Date().getFullYear();e.before(b(`
           <div class="exp-footer">
             <div class="exp-container">
               <p>House of Worktops © ${t}<span class="exp-footer__sep" aria-hidden="true"></span><br class="exp-footer__br">All Prices are inclusive of VAT. All Rights Reserved.</p>
             </div>
-          </div>`))}}}},se=`/* ---------- Layout (4102:2651) ---------- */
+          </div>`))}}}},Ae=`/* ---------- Layout (4102:2651) ---------- */
 main[data-exp-basket] > section {
   max-width: 1172px;
   padding-top: 30px;
@@ -583,7 +658,24 @@ main[data-exp-basket] [data-exp-summary='total'] > .exp-pp-message {
     margin-top: 14px;
   }
 }
-`,ce=`AbmsZFuzxxtlCkaQGw6yhlZRGIGp4eCpaIyTQ6QFyrg0436ULZWNZS7EPMxyJO_i4mdq8Uz60FHqXu8q`,A=`expPayPalMessages`,le=`https://www.paypal.com/sdk/js?client-id=${ce}&components=messages&currency=GBP`,ue=null,de=()=>ue??=new Promise(e=>{let t=document.createElement(`script`);t.src=le,t.async=!0,t.setAttribute(`data-namespace`,A),t.onload=()=>e(window[A]??null),t.onerror=()=>e(null),document.head.appendChild(t)}),j=new WeakSet,M=new WeakSet,N=new WeakMap,fe=3,P=(e,t,n,r)=>{let i=t.toFixed(2),a=e.querySelector(`.exp-pp-message__slot`);if(e.dataset.amount===i){let t=!!a&&!a.childElementCount&&M.has(e)&&!j.has(e),n=N.get(e)??0;if(!t||n>=fe)return;N.set(e,n+1)}e.dataset.amount=i,pe(e,a,i,n,r)},pe=(e,t,n,r,i)=>{let a=t??e.appendChild(document.createElement(`div`));a.className=`exp-pp-message__slot`,me(e,a,i),j.add(e),de().then(t=>{if(!t||e.dataset.amount!==n)return j.delete(e);t.Messages({amount:n,currency:`GBP`,pageType:r,style:{layout:`text`,logo:{type:`inline`},text:{color:`black`,size:14}},onClick:()=>E(`paylater_message_click`,`Pay Later message`,i)}).render(a).catch(()=>{}).finally(()=>j.delete(e))})},F=new WeakSet,me=(e,t,n)=>{F.has(t)||(F.add(t),new ResizeObserver(()=>{if(t.getBoundingClientRect().height<1)return h(e,`data-exp-rendered`);M.add(e),m(e,`data-exp-rendered`),O(e,`paylater_message_view`,`Pay Later message`,n)}).observe(t))},he=`<div class="exp-pp-message"></div>`,I=`exp-alt6-paylater`,ge=30,_e=2e3,L=()=>{try{let e=sessionStorage.getItem(I);return e===`1`||e!==`0`&&null}catch{return null}},R=e=>{if(L()!==e){try{sessionStorage.setItem(I,e?`1`:`0`)}catch{return}f()}},z=!1,ve=()=>{if(z)return;let e=be();e&&(z=!0,e.findEligibleMethods({currencyCode:`GBP`}).then(e=>R(e.isEligible(`paylater`)===!0)).catch(()=>{}))},ye=e=>e!==null&&e>=ge&&e<=_e,B=e=>{let t=/£\s*([\d,]+(?:\.\d+)?)/.exec(e??``)?.[1];return t?parseFloat(t.replace(/,/g,``)):null},be=()=>{let e=document.querySelector(`[data-testid="paypal-express"]`),t=e&&Object.keys(e).find(e=>e.startsWith(`__reactFiber$`)),n=t?e[t]:null;for(let e=0;n&&e<4;e++,n=n.return)for(let e=n.memoizedState;e&&typeof e==`object`&&`next`in e;e=e.next){let t=e.memoizedState;if(t?.status===`ready`&&typeof t.sdk?.findEligibleMethods==`function`)return t.sdk}return null},xe=`<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M2 6V4a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 12 7.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 0 12.5v-5A1.5 1.5 0 0 1 1.5 6H2Zm1.5 0h5V4a2.5 2.5 0 0 0-5 0v2Z"/></svg>`,Se=class{constructor(){p(se),d(()=>this.mount())}mount(){if(x()!==`basket`)return;let e=document.querySelector(`main aside`),t=e?.firstElementChild;if(!e||!t)return;m(e.closest(`main`),`data-exp-basket`);for(let e of Array.from(t.children)){let t=this.role(e);m(e,`data-exp-summary`,t),t===`extra`?g(e):h(e,`data-exp-hide`)}let n=e.parentElement?.querySelector(`div.fixed [data-testid="CheckoutLink"]`);g(n?.closest(`div.fixed`));let r=t.querySelector(`[data-exp-summary="cta"]`);r&&!r.querySelector(`.exp-secure`)&&r.appendChild(b(`<p class="exp-secure">${xe}Secure checkout with 256-bit encryption</p>`)),this.payLater(t.querySelector(`[data-exp-summary="total"]`));let i=document.querySelector(`main section h1`),a=i?.firstChild;a?.nodeType===Node.TEXT_NODE&&a.textContent?.trim()===`Basket`&&(a.textContent=`Your Basket `);let o=i?.querySelector(`span`)?.textContent?.match(/\d+\s+items?/)?.[0],s=y(`div`,/^Sub-Total/,t.querySelector(`[data-exp-summary="lines"]`)??t);o&&s&&_(s.querySelector(`.exp-items`)??s.appendChild(b(`<span class="exp-items"></span>`)),o)}payLater(e){let t=B(e?.querySelector(`:scope > div:first-child p:last-child`)?.textContent);if(!e||t===null)return;let n=e.querySelector(`:scope > .exp-pp-message`)??e.appendChild(b(`<div class="exp-pp-message"></div>`));if(L()===!1)return g(n);h(n,`data-exp-hide`),P(n,t,`cart`,`Basket`)}role(e){return e.tagName===`H2`?`title`:e.querySelector(`[data-testid="CheckoutLink"]`)?`cta`:y(`p`,`Order Total`,e)?`total`:y(`div`,/^Sub-Total/,e)?`lines`:e.querySelector(`input[name="promoCode"]`)||/coupon/i.test(e.textContent??``)?`coupon`:e.querySelector(`.trustpilot-widget`)||/^(Trustpilot|Secured Payments by|Need Help\?)/.test(e.textContent?.trim()??``)?`extra`:`other`}},Ce=`html[data-exp-page='checkout'] main > div.bg-muted,
+
+/* Estimated delivery (4571:716): 20px under the total, 14px on mobile. */
+main[data-exp-basket] .exp-estimate-row {
+  margin-top: 20px;
+}
+
+@media (max-width: 767px) {
+  main[data-exp-basket] .exp-estimate-row {
+    margin-top: 14px;
+  }
+}
+
+main[data-exp-basket] [data-exp-summary='lines'] > :has(> .exp-pickup-note) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+`,B=`exp-alt6-delivery-date`,V=`exp-alt6-pickup-slot`,je=/^(Selected date|Preferred Delivery Date):\s*/i,Me=/pick ?up|collect|warehouse/i,H=[`Jan`,`Feb`,`Mar`,`Apr`,`May`,`Jun`,`Jul`,`Aug`,`Sep`,`Oct`,`Nov`,`Dec`],Ne=`Unfortunately, we do not ship to this location.`,U=`Free if you pick up from our warehouse`,W=e=>Me.test(e??``),G=e=>{let t=e.querySelector(`[role="radiogroup"] [role="radio"][aria-checked="true"]`)?.parentElement;return t?{el:t,pickup:W(t.querySelector(`span.font-semibold`)?.textContent)}:null},Pe=e=>{let t=E(e.querySelector(`[role="application"]`),[`isDateAvailable`,`onSelectDate`,`minDate`,`maxDate`],10),n=Fe(e);if(!t||!n)return null;let r=(n.textContent??``).replace(je,``),i=H.findIndex(e=>RegExp(`\\b${e}`).test(r))+1,a=`-${String(i).padStart(2,`0`)}-${(/\d{1,2}/.exec(r)?.[0]??``).padStart(2,`0`)}`,o=new Date(`${t.minDate}T00:00:00Z`),s=Date.parse(`${t.maxDate}T00:00:00Z`);for(let e=0;e<500&&o.getTime()<=s;e++,o.setUTCDate(o.getUTCDate()+1)){let e=o.toISOString().slice(0,10);if(e.endsWith(a)&&t.isDateAvailable(e))return e}return/^\d{4}-\d\d-\d\d$/.test(t.selectedDate??``)?t.selectedDate:null},Fe=e=>y(`div`,je,e),K=e=>{let t=new Date(`${e}T00:00:00Z`);return[[`Sun`,`Mon`,`Tue`,`Wed`,`Thu`,`Fri`,`Sat`][t.getUTCDay()],`${t.getUTCDate()} ${H[t.getUTCMonth()]}`]},Ie=e=>{let t=JSON.stringify({iso:e,postcode:A(M()?.shippingAddress?.postalCode)});try{sessionStorage.getItem(B)!==t&&sessionStorage.setItem(B,t)}catch{}},Le=()=>{try{return sessionStorage.getItem(B)!==null}catch{return!1}},Re=e=>{if(w()===`shipping`){let e=T(),t=e&&G(e),n=t&&!t.pickup?Pe(t.el):null;return n?K(n).join(` `):null}if(!e)return null;try{let t=JSON.parse(sessionStorage.getItem(B)??`null`);if(t?.postcode===e)return K(t.iso).join(` `)}catch{}let t=M(),n=t?.metadata?.find(e=>e?.key===`deliver_by`)?.value;return A(t?.shippingAddress?.postalCode)===e&&/^\d{4}-\d\d-\d\d$/.test(n??``)?K(n).join(` `):null},ze=e=>{let[t,n=``]=(y(`div`,/^Collecting\b/,e)?.textContent??``).split(/\sbetween\s/),r=/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*day\b/.exec(t)?.[1],i=H.find(e=>RegExp(`\\b${e}`).test(t)),a=/\d{1,2}/.exec(t)?.[0],o=n.trim().split(/\s+and\s+/);return r&&i&&a&&o.length===2?`${r} ${Number(a)} ${i}, ${o.join(`–`)}`:null},Be=()=>{try{if(w()!==`shipping`)return sessionStorage.getItem(V)}catch{return null}let e=T(),t=e&&G(e),n=t?.pickup?ze(t.el):null;try{n&&sessionStorage.getItem(V)!==n&&sessionStorage.setItem(V,n)}catch{}return n},Ve=(e,t)=>{let n=Re(e);return n?{label:`Delivery date`,text:n,chosen:!0}:{label:/day/i.test(t)?`Delivery time`:`Earliest delivery date`,text:t,chosen:!1}},He=`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z" stroke="#6B7280"/><path d="M6 5.5V8.5M6 3.4V4.1" stroke-linecap="round" stroke="#6B7280"/></svg>`,Ue=`Delivery cost depends on the number of worktops and your post code.`,q=(e,t)=>{let n=b(`
+    <span class="exp-tip"><span>${e}</span><button type="button" class="exp-tip__icon" aria-label="${Ue}">${He}<span class="exp-tip__text" aria-hidden="true">${Ue}</span></button></span>`),r=n.querySelector(`button`),i=()=>we(`delivery_tooltip`,`Delivery price tooltip`,t),a=0;return r.addEventListener(`mouseenter`,()=>{matchMedia(`(hover: hover) and (pointer: fine)`).matches&&(a=window.setTimeout(i,300))}),r.addEventListener(`mouseleave`,()=>clearTimeout(a)),r.addEventListener(`click`,e=>{e.stopPropagation(),r.focus(),i()}),n},We=`AbmsZFuzxxtlCkaQGw6yhlZRGIGp4eCpaIyTQ6QFyrg0436ULZWNZS7EPMxyJO_i4mdq8Uz60FHqXu8q`,Ge=`expPayPalMessages`,Ke=`https://www.paypal.com/sdk/js?client-id=${We}&components=messages&currency=GBP`,qe=null,Je=()=>qe??=new Promise(e=>{let t=document.createElement(`script`);t.src=Ke,t.async=!0,t.setAttribute(`data-namespace`,Ge),t.onload=()=>e(window[Ge]??null),t.onerror=()=>e(null),document.head.appendChild(t)}),J=new WeakSet,Ye=new WeakSet,Xe=new WeakMap,Ze=3,Qe=(e,t,n,r)=>{let i=t.toFixed(2),a=e.querySelector(`.exp-pp-message__slot`);if(e.dataset.amount===i){let t=!!a&&!a.childElementCount&&Ye.has(e)&&!J.has(e),n=Xe.get(e)??0;if(!t||n>=Ze)return;Xe.set(e,n+1)}e.dataset.amount=i,$e(e,a,i,n,r)},$e=(e,t,n,r,i)=>{let a=t??e.appendChild(document.createElement(`div`));a.className=`exp-pp-message__slot`,tt(e,a,i),J.add(e),Je().then(t=>{if(!t||e.dataset.amount!==n)return J.delete(e);t.Messages({amount:n,currency:`GBP`,pageType:r,style:{layout:`text`,logo:{type:`inline`},text:{color:`black`,size:14}},onClick:()=>L(`paylater_message_click`,`Pay Later message`,i)}).render(a).catch(()=>{}).finally(()=>J.delete(e))})},et=new WeakSet,tt=(e,t,n)=>{et.has(t)||(et.add(t),new ResizeObserver(()=>{if(t.getBoundingClientRect().height<1)return h(e,`data-exp-rendered`);Ye.add(e),m(e,`data-exp-rendered`),z(e,`paylater_message_view`,`Pay Later message`,n)}).observe(t))},nt=`<div class="exp-pp-message"></div>`,rt=`exp-alt6-paylater`,it=30,at=2e3,Y=()=>{try{let e=sessionStorage.getItem(rt);return e===`1`||e!==`0`&&null}catch{return null}},ot=e=>{if(Y()!==e){try{sessionStorage.setItem(rt,e?`1`:`0`)}catch{return}f()}},st=!1,ct=()=>{if(st)return;let e=ut();e&&(st=!0,e.findEligibleMethods({currencyCode:`GBP`}).then(e=>ot(e.isEligible(`paylater`)===!0)).catch(()=>{}))},lt=e=>e!==null&&e>=it&&e<=at,X=e=>{let t=/£\s*([\d,]+(?:\.\d+)?)/.exec(e??``)?.[1];return t?parseFloat(t.replace(/,/g,``)):null},ut=()=>{let e=document.querySelector(`[data-testid="paypal-express"]`),t=e&&Object.keys(e).find(e=>e.startsWith(`__reactFiber$`)),n=t?e[t]:null;for(let e=0;n&&e<4;e++,n=n.return)for(let e=n.memoizedState;e&&typeof e==`object`&&`next`in e;e=e.next){let t=e.memoizedState;if(t?.status===`ready`&&typeof t.sdk?.findEligibleMethods==`function`)return t.sdk}return null},dt=`<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M2 6V4a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 12 7.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 0 12.5v-5A1.5 1.5 0 0 1 1.5 6H2Zm1.5 0h5V4a2.5 2.5 0 0 0-5 0v2Z"/></svg>`,ft=class{constructor(){p(Ae),d(()=>this.mount())}mount(){if(C()!==`basket`)return;let e=document.querySelector(`main aside`),t=e?.firstElementChild;if(!e||!t)return;m(e.closest(`main`),`data-exp-basket`);for(let e of Array.from(t.children)){let t=this.role(e);m(e,`data-exp-summary`,t),t===`extra`?g(e):h(e,`data-exp-hide`)}let n=e.parentElement?.querySelector(`div.fixed [data-testid="CheckoutLink"]`);g(n?.closest(`div.fixed`));let r=t.querySelector(`[data-exp-summary="cta"]`);r&&!r.querySelector(`.exp-secure`)&&r.appendChild(b(`<p class="exp-secure">${dt}Secure checkout with 256-bit encryption</p>`));let i=t.querySelector(`[data-exp-summary="total"]`);this.delivery(t.querySelector(`[data-exp-summary="lines"]`),i),this.payLater(i);let a=document.querySelector(`main section h1`),o=a?.firstChild;o?.nodeType===Node.TEXT_NODE&&o.textContent?.trim()===`Basket`&&(o.textContent=`Your Basket `);let s=a?.querySelector(`span`)?.textContent?.match(/\d+\s+items?/)?.[0],c=y(`div`,/^Sub-Total/,t.querySelector(`[data-exp-summary="lines"]`)??t);s&&c&&_(c.querySelector(`.exp-items`)??c.appendChild(b(`<span class="exp-items"></span>`)),s)}delivery(e,t){let n=t=>Array.from(e?.children??[]).find(e=>t.test(e.textContent?.trim()??``)),r=n(/^(Delivery|Shipping)/);if(!t||!r)return;let i=j(),a=de(i),o=r.children[1],s=X(o?.textContent),c=t.querySelector(`.exp-estimate-row`);if(s!==null||a===null){c?.remove(),h(r,`data-exp-hide`),v(r.firstElementChild,`Delivery cost`);let e=r.querySelector(`.exp-pickup-note`);s===null||Le()?e?.remove():e||r.append(b(`<span class="exp-pickup-note">${U}</span>`))}else g(r),c||(c=b(`<div class="exp-estimate-row"><span class="exp-estimate-row__price"></span><span class="exp-pickup-note">${U}</span></div>`),c.prepend(q(`Estimated delivery cost`,`Basket`)),t.firstElementChild.after(c),z(c,`delivery_from_view`,`Estimated delivery`,`Basket`)),m(c,`data-exp-tip`,String(i.worktops>0)),_(c.querySelector(`.exp-estimate-row__price`),`from ${x(a)}`);let l=s===null?null:Se(s,i),u=t.querySelector(`:scope > div:first-child p:nth-of-type(2)`),d=X(u?.textContent),f=l===null||s===null||d===null?null:d-s+l;S(o,l===null?null:x(l)),S(u,f===null?null:x(f)),S(n(/^VAT\b/)?.children[1],f===null?null:x(f/6))}payLater(e){let t=X(e?.querySelector(`:scope > div:first-child p:last-child`)?.textContent);if(!e||t===null)return;let n=e.querySelector(`:scope > .exp-pp-message`)??e.appendChild(b(`<div class="exp-pp-message"></div>`));if(Y()===!1)return g(n);h(n,`data-exp-hide`),Qe(n,t,`cart`,`Basket`)}role(e){return e.tagName===`H2`?`title`:e.querySelector(`[data-testid="CheckoutLink"]`)?`cta`:y(`p`,`Order Total`,e)?`total`:y(`div`,/^Sub-Total/,e)?`lines`:e.querySelector(`input[name="promoCode"]`)||/coupon/i.test(e.textContent??``)?`coupon`:e.querySelector(`.trustpilot-widget`)||/^(Trustpilot|Secured Payments by|Need Help\?)/.test(e.textContent?.trim()??``)?`extra`:`other`}},pt=`html[data-exp-page='checkout'] main > div.bg-muted,
 html[data-exp-page='checkout'] [data-exp-columns] > div:first-child > div.bg-light {
   background: #fff;
 }
@@ -838,7 +930,7 @@ html[data-exp-step='payment'] [data-exp-tab='3']::after {
     margin-bottom: 6px;
   }
 }
-`,V=e=>{for(let t=e;t;t=t.parentElement){let e=Object.keys(t).find(e=>e.startsWith(`__reactFiber`));if(e){for(let n=t[e];n;n=n.return){let e=n.memoizedProps?.value;if(e?.elements&&e?.stripe)return e.elements}return null}}return null},H=`iframe[title="Secure express checkout frame"]`,we=matchMedia(`(min-width: 1024px)`),Te=60,Ee=8,U=null,W=0,G=new WeakSet,K=new WeakSet,De=e=>{let t=e.querySelector(H);t&&(Oe(t),K.has(t)||(K.add(t),new ResizeObserver(q).observe(t)),J(e,t))},q=()=>{let e=document.querySelector(`[data-exp-express]`),t=e?.querySelector(H);e&&t&&J(e,t)},Oe=e=>{let t=V(e)?.getElement(`expressCheckout`);!t||G.has(t)||(G.add(t),t.on(`availablepaymentmethodschange`,e=>{U=Object.values(e?.paymentMethods??{}).filter(e=>e?.available).length,q()}))},J=(e,t)=>{let n=U===1;n?m(e,`data-exp-wallets`,`1`):h(e,`data-exp-wallets`);let r=!1;if(we.matches&&!n){let n=t.closest(`.StripeElement`)??t;t.getBoundingClientRect().height>Te&&!e.hasAttribute(`data-exp-express-stacked`)&&(W=Math.max(W,n.getBoundingClientRect().width)),r=(2*e.clientWidth-Ee)/3<=W+1}r?m(e,`data-exp-express-stacked`):h(e,`data-exp-express-stacked`)},ke=class{constructor(){p(Ce),d(()=>this.mount())}mount(){if(x()!==`checkout`)return;let e=document.querySelector(`main > div > nav`);if(!e)return;m(e,`data-exp-steps`),e.querySelectorAll(`:scope > div > button`).forEach((e,t)=>{m(e,`data-exp-tab`,String(t+1))});let t=document.querySelector(`main main > div`);m(t,`data-exp-columns`);let n=t?.querySelector(`[data-testid="paypal-express"], iframe[title="Secure express checkout frame"]`)?.closest(`div.group`);n&&(m(n,`data-exp-express`),g(y(`p`,`Express checkout`,n)),De(n)),g(document.querySelector(`main main .trustpilot-widget`)?.closest(`div.mt-4`));let r=w();if(r)for(let e of Array.from(r.children))e.querySelector(`button[type="submit"]`)&&(e.classList.contains(`fixed`)?g(e):m(e,`data-exp-actions`))}},Ae=`/* ---------- Shared type scale (4102:2712) ---------- */
+`,mt=e=>{for(let t=e;t;t=t.parentElement){let e=Object.keys(t).find(e=>e.startsWith(`__reactFiber`));if(e){for(let n=t[e];n;n=n.return){let e=n.memoizedProps?.value;if(e?.elements&&e?.stripe)return e.elements}return null}}return null},ht=`iframe[title="Secure express checkout frame"]`,gt=matchMedia(`(min-width: 1024px)`),_t=60,vt=8,yt=null,Z=0,bt=new WeakSet,xt=new WeakSet,St=e=>{let t=e.querySelector(ht);t&&(wt(t),xt.has(t)||(xt.add(t),new ResizeObserver(Ct).observe(t)),Tt(e,t))},Ct=()=>{let e=document.querySelector(`[data-exp-express]`),t=e?.querySelector(ht);e&&t&&Tt(e,t)},wt=e=>{let t=mt(e)?.getElement(`expressCheckout`);!t||bt.has(t)||(bt.add(t),t.on(`availablepaymentmethodschange`,e=>{yt=Object.values(e?.paymentMethods??{}).filter(e=>e?.available).length,Ct()}))},Tt=(e,t)=>{let n=yt===1;n?m(e,`data-exp-wallets`,`1`):h(e,`data-exp-wallets`);let r=!1;if(gt.matches&&!n){let n=t.closest(`.StripeElement`)??t;t.getBoundingClientRect().height>_t&&!e.hasAttribute(`data-exp-express-stacked`)&&(Z=Math.max(Z,n.getBoundingClientRect().width)),r=(2*e.clientWidth-vt)/3<=Z+1}r?m(e,`data-exp-express-stacked`):h(e,`data-exp-express-stacked`)},Et=class{constructor(){p(pt),d(()=>this.mount())}mount(){if(C()!==`checkout`)return;let e=document.querySelector(`main > div > nav`);if(!e)return;m(e,`data-exp-steps`),e.querySelectorAll(`:scope > div > button`).forEach((e,t)=>{m(e,`data-exp-tab`,String(t+1))});let t=document.querySelector(`main main > div`);m(t,`data-exp-columns`);let n=t?.querySelector(`[data-testid="paypal-express"], iframe[title="Secure express checkout frame"]`)?.closest(`div.group`);n&&(m(n,`data-exp-express`),g(y(`p`,`Express checkout`,n)),St(n)),g(document.querySelector(`main main .trustpilot-widget`)?.closest(`div.mt-4`));let r=T();if(r)for(let e of Array.from(r.children))e.querySelector(`button[type="submit"]`)&&(e.classList.contains(`fixed`)?g(e):m(e,`data-exp-actions`))}},Dt=`/* ---------- Shared type scale (4102:2712) ---------- */
 [data-exp-summary-card] {
   border-color: var(--exp-border-strong);
   border-radius: 6px;
@@ -941,8 +1033,8 @@ html[data-exp-step='payment'] [data-exp-tab='3']::after {
    The site's full-bleed sticky bar under the header becomes the design's
    bordered card at the top of the form, scrolling with the page. Row: title
    left, total and chevron right; the total hides while open, the list below
-   repeats it. 24px from the step tabs and from the title below; a 64px
-   row with its border. */
+   repeats it. 24px from the step tabs and from the title below. V2
+   (4571:2181): 16px type and, once the price is known, a second line with it. */
 [data-exp-summary-card='mobile'] {
   position: static;
   margin: 24px 0;
@@ -953,15 +1045,16 @@ html[data-exp-step='payment'] [data-exp-tab='3']::after {
 }
 
 [data-exp-summary-item] > h2 > button {
-  gap: 12px;
-  padding: 17px 12px;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding: 11px 14px;
 }
 
 [data-exp-summary-item] > h2 > button > span:first-child {
   color: var(--exp-primary);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 28px;
+  line-height: 23px;
 }
 
 /* The site puts the total last (\`order-last\`); the design puts the chevron
@@ -969,9 +1062,9 @@ html[data-exp-step='payment'] [data-exp-tab='3']::after {
 [data-exp-summary-item] > h2 > button > span.ml-auto {
   order: 1;
   color: var(--exp-text);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 28px;
+  line-height: 23px;
 }
 
 /* Lucide's chevron draws 12×6 in its 24px box: the design's 12px glyph. */
@@ -997,7 +1090,89 @@ html[data-exp-step='payment'] [data-exp-tab='3']::after {
 [data-exp-summary-card] .exp-pp-message {
   margin: 0 20px 20px;
 }
-`,je=class{constructor(){this.tracked=new WeakSet,p(Ae),d(()=>this.mount()),matchMedia(`(min-width: 1024px)`).addEventListener(`change`,f)}mount(){x()===`checkout`&&(this.mountDesktop(),this.mountMobile())}mountDesktop(){let e=document.querySelector(`article > header + div:has([data-testid="checkout-total"])`),t=e?.closest(`article`)?.parentElement;!e||!t||(m(t,`data-exp-summary-card`,`desktop`),m(e,`data-exp-summary-content`),this.markVat(e),this.mountPayLater(e))}mountMobile(){let e=[...document.querySelectorAll(`h2 > button[aria-controls]`)].find(e=>e.firstElementChild?.textContent?.trim()===`Order Summary`),t=e?.parentElement?.parentElement,n=t?.closest(`div.sticky`),r=t?.querySelector(`:scope > [role="group"] div:has(> section)`);!e||!t||!n||!r||(m(n,`data-exp-summary-card`,`mobile`),m(t,`data-exp-summary-item`),m(r,`data-exp-summary-content`),this.markVat(r),!this.tracked.has(e)&&(this.tracked.add(e),e.addEventListener(`click`,()=>setTimeout(()=>{E(`summary`,e.getAttribute(`aria-expanded`)===`true`?`Opened`:`Closed`,`Order Summary`)}))))}markVat(e){e.querySelectorAll(`dl > div`).forEach(e=>{/^VAT\b/.test(e.querySelector(`dt`)?.textContent?.trim()??``)&&m(e,`data-exp-summary-vat`)})}mountPayLater(e){let t=e.querySelector(`dl + div`),n=B(e.querySelector(`[data-testid="checkout-total"]`)?.textContent),r=e.querySelector(`.exp-pp-message`);if(!(!t||n===null)){if(r??=b(he),r.previousElementSibling!==t&&t.after(r),L()===!1)return g(r);h(r,`data-exp-hide`),e.getClientRects().length&&P(r,n,`checkout`,`Order Summary`)}}},Me=`@media (min-width: 768px) {
+
+/* ---------- Delivery (4571:1468 before the postcode, 4571:3401 after) ---------- */
+[data-exp-summary-card] .exp-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--exp-text);
+}
+
+[data-exp-summary-card] .exp-summary-row > .exp-pickup-note {
+  color: var(--exp-muted);
+  font-weight: 400;
+}
+
+[data-exp-summary-card] .exp-estimate-row {
+  margin: 0 20px 20px;
+}
+
+[data-exp-summary-item] > h2 > button > .exp-summary-includes {
+  order: 3;
+  flex: 0 0 100%;
+  color: var(--exp-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17px;
+  text-align: left;
+}
+
+[data-exp-summary-item] .exp-summary-includes > span {
+  display: block;
+}
+
+/* The open list has the same rows. */
+[data-exp-summary-item][data-expanded] > h2 > button > .exp-summary-includes {
+  display: none;
+}
+
+/* ---------- Date under the desktop card (4584:8422) ---------- */
+.exp-summary-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 12px 20px;
+  border-radius: 4px;
+  background: var(--exp-surface);
+  color: var(--exp-muted);
+  font-size: 13px;
+  line-height: 14px;
+}
+
+.exp-summary-date > svg {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+}
+
+.exp-summary-date > span:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+`,Ot=`<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="team-leader (1) 2">
+<path id="Vector" d="M15.6186 18.5996C15.6186 19.5587 16.3961 20.3362 17.3553 20.3362C18.3144 20.3362 19.0919 19.5587 19.0919 18.5996C19.0919 17.6404 18.3144 16.863 17.3553 16.863C16.3961 16.863 15.6186 17.6404 15.6186 18.5996ZM15.6186 18.5996L15.6184 5.44012C15.6184 4.48103 14.8409 3.70349 13.8817 3.70349H12.1451M15.6186 18.5996L8.9319 18.5995M5.24237 18.5995H3.80843C2.84929 18.5995 2.0718 17.822 2.0718 16.8629V13.2594M1.20312 3.70803H10.4073M1.20312 7.1813H8.67065M1.20312 10.6546H6.93401M15.6184 8.04947H18.2299C18.7747 8.04947 19.2879 8.30511 19.6161 8.73992L22.0425 11.955C22.3837 12.407 22.5682 12.9579 22.5682 13.5243V18.5995H19.4333M22.3915 13.0424H15.6186M8.79972 18.5996C8.79972 19.5587 8.02223 20.3362 7.06308 20.3362C6.10394 20.3362 5.32645 19.5587 5.32645 18.5996C5.32645 17.6404 6.10394 16.863 7.06308 16.863C8.02223 16.863 8.79972 17.6404 8.79972 18.5996Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</svg>
+`,kt=`<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23.5938" height="23.5938" viewBox="0 0 23.5938 23.5938" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="Vector" d="M23.0938 23.0938H0.5V6.21875L11.7969 0.5L23.0938 6.21875V23.0938Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="Vector_2" d="M10.8594 4.8125H12.7344" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="Vector_3" d="M4.79688 17.0938H11.7969V23.0938H4.79688V17.0938Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="Vector_4" d="M11.7969 17.0938H18.7969V23.0938H11.7969V17.0938Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="Vector_5" d="M8.79688 10.0938H14.7969V17.0938H8.79688V10.0938Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="Vector_6" d="M15.2969 17.0938V18.0938" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="Vector_7" d="M8.29688 17.0938V18.0938" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="Vector_8" d="M11.7969 10.0938V12.0938" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</svg>
+`,At=class{constructor(){this.tracked=new WeakSet,p(Dt),d(()=>this.mount()),matchMedia(`(min-width: 1024px)`).addEventListener(`change`,f)}mount(){C()===`checkout`&&(this.mountDesktop(),this.mountMobile())}nativeRow(e){return Array.from(e.querySelectorAll(`dl > div:not(.exp-summary-row)`)).find(e=>/shipping|delivery|pick ?up|collect|warehouse/i.test(e.querySelector(`dt`)?.textContent??``))}delivery(e){let t=e.querySelector(`dt`)?.textContent,n=X(e.querySelector(`dd`)?.textContent),r=A(M()?.shippingAddress?.postalCode);if(w()!==`contact`)return n===null?{kind:`native`}:W(t)?{kind:`pickup`,price:n,date:Be()??``,label:`Pickup date and time`}:{kind:`price`,price:n,date:Re(r)??``,label:`Delivery date`,note:!1};let i=le(),a=i===void 0?r:i,o=j(),s=a?be(a,o):void 0;if(s&&a){let{label:e,text:t,chosen:n}=Ve(a,s.date);return{kind:`price`,price:s.price,date:t,label:e,note:!n}}if(s===null)return{kind:`none`};if(a&&a===r&&n!==null)return{kind:`native`};let c=de(o);return c===null?{kind:`native`}:{kind:`from`,price:c}}mountDelivery(e,t){let n=e.querySelector(`dl`),r=e.querySelector(`dl + div`),i=e.querySelector(`[data-testid="checkout-total"]`),a=X(i?.textContent),o=this.nativeRow(e);if(!n||!r||!o||a===null)return a;let s=this.delivery(o);m(e,`data-exp-tip`,String(j().worktops>0));let c=X(o.querySelector(`dd`)?.textContent)??0,l=s.kind===`price`?a-c+s.price:s.kind===`from`||s.kind===`none`?a-c:a,u=Math.round(l*100)===Math.round(a*100)?null:x(l);S(i,u);let d=e.querySelector(`[data-exp-summary-vat] dd`),f=Math.abs((X(d?.textContent)??0)-a/6)<.02;S(d,u&&f?x(l/6):null),s.kind===`native`?h(o,`data-exp-hide`):g(o);let p=s.kind===`price`||s.kind===`pickup`;this.row(n,`price`,p?s.kind===`pickup`?`Warehouse pickup`:`Delivery cost`:null,p?x(s.price):``,s.kind===`price`&&s.note),t&&this.row(n,`date`,p&&s.date?s.label:null,p?s.date:``);let v=e.querySelector(`.exp-estimate-row`);if(s.kind===`from`?(v||(v=b(`<div class="exp-estimate-row"><span class="exp-estimate-row__price"></span><span class="exp-pickup-note">${U}</span></div>`),v.prepend(q(`Estimated delivery cost`,`Order Summary`))),v.previousElementSibling!==r&&r.after(v),_(v.querySelector(`.exp-estimate-row__price`),`from ${x(s.price)}`),v.getClientRects().length&&z(v,`delivery_from_view`,`Estimated delivery`,`Order Summary`)):v?.remove(),t){S(t.querySelector(`span.ml-auto:not([data-exp-instead])`),u);let e=t.querySelector(`.exp-summary-includes`);p?(e??=t.appendChild(b(`<span class="exp-summary-includes"><span></span><span></span></span>`)),_(e.firstElementChild,s.kind===`pickup`?`Warehouse pickup ${x(s.price)}${s.date?`, ${s.date}`:``}`:`Includes ${x(s.price)} delivery${s.date?`, ${s.date}`:``}`),_(e.lastElementChild,s.kind===`price`&&s.note?U:``),s.kind===`price`&&e.getClientRects().length&&z(e,`delivery_price_view`,`Delivery price`,`Order Summary`)):e?.remove()}return l}row(e,t,n,r,i=!1){let a=e.querySelector(`.exp-summary-row[data-key="${t}"]`);if(a&&a.getAttribute(`data-label`)!==n&&(a.remove(),a=null),n===null)return;if(!a){a=b(`<div class="exp-summary-row" data-key="${t}" data-label="${n}"><dt></dt><dd></dd></div>`);let r=a.querySelector(`dt`);n===`Delivery cost`?r.append(q(n,`Order Summary`)):r.textContent=n;let i=e.querySelector(`.exp-summary-row[data-key="price"]`);t===`price`&&e.querySelector(`.exp-summary-row`)?.before(a),a.isConnected||(i??e.lastElementChild)?.after(a)}_(a.querySelector(`dd`),r);let o=a.querySelector(`.exp-pickup-note`);i?o||a.append(b(`<dd class="exp-pickup-note">${U}</dd>`)):o?.remove(),n===`Delivery cost`&&a.getClientRects().length&&z(a,`delivery_price_view`,`Delivery price`,`Order Summary`)}mountDesktop(){let e=document.querySelector(`article > header + div:has([data-testid="checkout-total"])`),t=e?.closest(`article`)?.parentElement;!e||!t||(m(t,`data-exp-summary-card`,`desktop`),m(e,`data-exp-summary-content`),this.markVat(e),this.mountPayLater(e,this.mountDelivery(e)),this.dateLine(e,t))}dateLine(e,t){let n=this.nativeRow(e),r=n&&this.delivery(n),i=t.parentElement?.querySelector(`:scope > .exp-summary-date`);if(!r||r.kind!==`price`&&r.kind!==`pickup`||!r.date){i?.remove();return}i?.getAttribute(`data-kind`)!==r.kind&&(i?.remove(),i=b(`<div class="exp-summary-date" data-kind="${r.kind}">${r.kind===`pickup`?kt:Ot}<span></span><span></span></div>`)),t.nextElementSibling!==i&&t.after(i);let[a,o]=i.querySelectorAll(`:scope > span`);_(a,r.label===`Earliest delivery date`?`Delivery date`:r.label),_(o,r.date)}mountMobile(){let e=[...document.querySelectorAll(`h2 > button[aria-controls]`)].find(e=>e.firstElementChild?.textContent?.trim()===`Order Summary`),t=e?.parentElement?.parentElement,n=t?.closest(`div.sticky`),r=t?.querySelector(`:scope > [role="group"] div:has(> section)`);!e||!t||!n||!r||(m(n,`data-exp-summary-card`,`mobile`),m(t,`data-exp-summary-item`),m(r,`data-exp-summary-content`),this.markVat(r),this.mountDelivery(r,e),!this.tracked.has(e)&&(this.tracked.add(e),e.addEventListener(`click`,()=>setTimeout(()=>{L(`summary`,e.getAttribute(`aria-expanded`)===`true`?`Opened`:`Closed`,`Order Summary`)}))))}markVat(e){e.querySelectorAll(`dl > div`).forEach(e=>{/^VAT\b/.test(e.querySelector(`dt`)?.textContent?.trim()??``)&&m(e,`data-exp-summary-vat`)})}mountPayLater(e,t){let n=e.querySelector(`.exp-estimate-row`)??e.querySelector(`dl + div`),r=e.querySelector(`.exp-pp-message`);if(!(!n||t===null)){if(r??=b(nt),r.previousElementSibling!==n&&n.after(r),Y()===!1)return g(r);h(r,`data-exp-hide`),e.getClientRects().length&&Qe(r,t,`checkout`,`Order Summary`)}}},jt=`@media (min-width: 768px) {
   [data-exp-delivery] [data-exp-desktop-hide] {
     display: none;
   }
@@ -1193,8 +1368,15 @@ html[data-exp-step='payment'] [data-exp-tab='3']::after {
   background: var(--exp-success-bg);
 }
 
-.exp-address[data-exp-filled='true'] .exp-address__card {
+.exp-address[data-exp-filled='true'] .exp-address__card,
+.exp-address[data-exp-quoted='true'] .exp-address__card {
   display: flex;
+}
+
+/* Only the postcode is known: nothing to edit, no word about other dates yet. */
+.exp-address[data-exp-quoted='true'] .exp-address__edit,
+.exp-address[data-exp-quoted='true'] .exp-delivery-line > p:nth-child(3) {
+  display: none;
 }
 
 .exp-address__text {
@@ -1219,7 +1401,7 @@ html[data-exp-step='payment'] [data-exp-tab='3']::after {
   line-height: 18px;
 }
 
-.exp-address__edit {
+html[data-exp-page] .exp-address__edit {
   font-size: 12px;
   font-weight: 700;
 }
@@ -1310,43 +1492,163 @@ html[data-exp-page] .exp-address__manual {
   display: flex;
 }
 
-[data-exp-postcode='true'] > #postalCode {
+[data-exp-postcode='true'] > input {
   padding-right: 44px;
 }
 
-/* The site renders the estimate inside the postcode cell, i.e. inside the
-   address box. It shows under the summary on desktop and, as in the mobile
-   design (4102:3642 / 4102:4198), not at all on mobile. */
-[data-exp-delivery] [data-exp-estimate-source] {
+/* ---------- Delivery price and date (4575:1946 card, 4575:2348 manual) ---------- */
+[data-exp-delivery] .exp-delivery-line {
+  margin: 4px 0 0;
+  color: #156b4a;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+[data-exp-delivery] .exp-delivery-line > p {
+  margin: 0;
+}
+
+/* "You can choose a different date …" */
+[data-exp-delivery] .exp-delivery-line > p:nth-child(3) {
+  color: var(--exp-muted);
+}
+
+[data-exp-delivery] .exp-delivery-line[data-exp-off='true'] {
+  color: #d93838; /* the site's error colour */
+}
+
+/* No delivery there: no green card with a tick. */
+.exp-address__card:has(.exp-delivery-line[data-exp-off='true']) {
+  border-color: var(--exp-border-strong);
+  background: #fff;
+}
+
+.exp-address__card:has(.exp-delivery-line[data-exp-off='true']) > svg {
   display: none;
 }
 
-.exp-estimate {
+[data-exp-delivery] .exp-delivery-line--manual:not([hidden]) {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--exp-border);
+}
+
+[data-exp-delivery] .exp-delivery-line[hidden] {
   display: none;
-  align-items: flex-start;
-  gap: 10px;
+}
+
+/* ---------- Billing: a question like the two above it, then the site's form ---------- */
+[data-exp-delivery] .exp-billing:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  color: var(--exp-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.exp-billing p {
+  margin: 0;
+}
+
+.exp-billing label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.exp-billing__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.exp-billing__box {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--exp-border);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.exp-billing__input:checked + .exp-billing__box {
+  border-color: var(--exp-cta);
+  background: var(--exp-cta);
+}
+
+.exp-billing__input:focus-visible + .exp-billing__box {
+  outline: 2px solid var(--exp-cta);
+  outline-offset: 2px;
+}
+
+/* The radios between the title and the fields are hidden. */
+[data-exp-delivery] [data-checkout-section='billing'] > div.text-base ~ .space-y-4:not([hidden]) {
   margin-top: 16px;
-  padding: 16px;
-  border: 1px solid #cfe3d8;
-  border-radius: 6px;
-  background: var(--exp-success-bg);
 }
 
-@media (min-width: 1024px) {
-  .exp-estimate {
-    display: flex;
+@media (max-width: 767px) {
+  [data-exp-delivery] [data-checkout-section='billing'] > div.text-base ~ .space-y-4:not([hidden]) {
+    margin-top: 10px;
   }
 }
 
-.exp-estimate p {
-  margin: 0;
-  color: var(--exp-muted);
-  font-size: 12px;
-  line-height: 18px;
+/* Name: one label, two fields side by side, as in "Your Name". */
+[data-exp-delivery] [data-exp-billing-name] {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
-.exp-estimate b {
+[data-exp-delivery] [data-exp-billing-name] > :last-child > label {
+  visibility: hidden;
+}
+
+[data-exp-delivery] [data-exp-billing-company] {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* The site's folding button, always open here, reads as a plain label. */
+[data-exp-billing-company] > button {
+  pointer-events: none;
+}
+
+[data-exp-billing-company] > button > span {
+  color: inherit;
+  font-weight: inherit;
+  text-transform: lowercase;
+}
+
+[data-exp-billing-company] > button > svg {
+  display: none;
+}
+
+/* ---------- Company (4571:1990) ---------- */
+[data-exp-delivery] section > .exp-company:not([hidden]) {
+  margin-top: 12px;
+}
+
+[data-exp-delivery] section > .exp-company + [data-exp-yes-only] {
+  margin-top: 12px;
+}
+
+.exp-company__label {
+  display: block;
+  margin-bottom: 8px;
   color: var(--exp-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
 }
 
 /* ---------- Business customer / fitters (4271:2271): question left, "Yes" right ---------- */
@@ -1367,17 +1669,26 @@ html[data-exp-page] .exp-address__manual {
   content: '→';
   margin-left: 6px;
 }
-`,Ne=`<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10.5" height="14" viewBox="0 0 10.5 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Img">
-<path id="Vector" d="M5.89805 13.65C7.30078 11.8945 10.5 7.63984 10.5 5.25C10.5 2.35156 8.14844 0 5.25 0C2.35156 0 0 2.35156 0 5.25C0 7.63984 3.19922 11.8945 4.60195 13.65C4.93828 14.0684 5.56172 14.0684 5.89805 13.65ZM5.25 3.5C5.71413 3.5 6.15925 3.68437 6.48744 4.01256C6.81563 4.34075 7 4.78587 7 5.25C7 5.71413 6.81563 6.15925 6.48744 6.48744C6.15925 6.81563 5.71413 7 5.25 7C4.78587 7 4.34075 6.81563 4.01256 6.48744C3.68437 6.15925 3.5 5.71413 3.5 5.25C3.5 4.78587 3.68437 4.34075 4.01256 4.01256C4.34075 3.68437 4.78587 3.5 5.25 3.5Z" fill="#1F6B4A"/>
-</g>
-</svg>
-`,Pe=`<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10.5012" height="12" viewBox="0 0 10.5012 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+`,Mt=`<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10.5012" height="12" viewBox="0 0 10.5012 12" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Img">
 <path id="Vector" d="M10.2814 2.46973C10.5744 2.7627 10.5744 3.23848 10.2814 3.53145L4.28145 9.53145C3.98848 9.82441 3.5127 9.82441 3.21973 9.53145L0.219727 6.53145C-0.0732422 6.23848 -0.0732422 5.7627 0.219727 5.46973C0.512695 5.17676 0.988477 5.17676 1.28145 5.46973L3.75176 7.9377L9.22207 2.46973C9.51504 2.17676 9.99082 2.17676 10.2838 2.46973H10.2814Z" fill="white"/>
 </g>
 </svg>
-`,Fe=`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#1f8964"/><path d="m6.5 11.2 3 3 6-6.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,Ie=`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="1.5" y="3" width="15" height="13.5" rx="1.5" stroke="#1f8964" stroke-width="1.2"/><path d="M1.5 7h15M5.5 1v4M12.5 1v4" stroke="#1f8964" stroke-width="1.2" stroke-linecap="round"/><path d="M4.5 10h1.5M8.25 10h1.5M12 10h1.5M4.5 13h1.5M8.25 13h1.5" stroke="#1f8964" stroke-width="1.2" stroke-linecap="round"/></svg>`,Y=[`#streetAddress1`,`#city`,`#postalCode`],X=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i,Le=`Please enter a valid Postcode`,Re=class{constructor(){this.manualOpen=!1,this.findBound=new WeakSet,this.suggestOpen=!1,this.suggestKey=``,this.suggestBound=new WeakSet,this.postcodeBound=new WeakSet,p(Me),d(()=>this.mount()),document.addEventListener(`click`,e=>{let t=e.target,n=t.closest?.(`[data-exp-lookup]`);n&&/Find/.test(t.closest(`button`)?.textContent??``)?this.suggestOpen=!0:!n&&!t.closest?.(`.exp-address`)&&this.suggestOpen&&(this.suggestOpen=!1,f())})}mount(){if(S()!==`contact`){document.querySelector(`.exp-estimate`)?.remove();return}let e=w();e&&(m(e,`data-exp-delivery`),this.revealAll(e),this.yourName(e),this.trimFields(e),this.renameTexts(e),this.address(e),this.postcode(e),this.yesOnly(`business-customer`),this.yesOnly(`fitters`),this.estimate())}formState(e){let t=Object.keys(e).find(e=>e.startsWith(`__reactFiber$`)),n=t?e[t]:null;for(let e=0;n&&e<10;e++,n=n.return){if(typeof n.type!=`function`)continue;let e=ze(n.type);if(e!==void 0){if(e===null)return null;for(let t of[n,n.alternate]){let n=t&&Be(t,e);if(n)return n}return null}}return null}revealAll(e){e.querySelector(`#streetAddress1`)||e.querySelector(`div[class*="bg-muted/40"]`)||this.formState(e)?.setRevealRest(!0)}postcode(e){let t=e.querySelector(`#postalCode`),n=t?.parentElement;if(!t||!n)return;n.querySelector(`.exp-postcode-ok`)||n.append(b(`<span class="exp-postcode-ok" aria-hidden="true">${Pe}</span>`)),this.postcodeBound.has(t)||(this.postcodeBound.add(t),t.addEventListener(`blur`,()=>{let n=t.value.trim();!n||X.test(n)||this.formState(e)?.setErrors(e=>({...e,postalCode:Le}))}));let r=t.classList.contains(`border-destructive`);m(n,`data-exp-postcode`,String(!r&&X.test(t.value.trim())))}yourName(e){let t=e.querySelector(`#firstName`),n=e.querySelector(`#lastName`),r=e.querySelector(`#marketingOptIn`)?.closest(`div.flex.items-center.gap-3`)??e.querySelector(`#checkout-email`)?.closest(`div.space-y-1\\.5`),i=e.querySelector(`.exp-your-name`);if(!t||!n||!r){i?.remove(),h(t?.closest(`div.grid`),`data-exp-hide`);return}if(g(t.closest(`div.grid`)),!i){let t=(e,t,n)=>`
+`,Nt=`<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10.5" height="14" viewBox="0 0 10.5 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Img">
+<path id="Vector" d="M5.89805 13.65C7.30078 11.8945 10.5 7.63984 10.5 5.25C10.5 2.35156 8.14844 0 5.25 0C2.35156 0 0 2.35156 0 5.25C0 7.63984 3.19922 11.8945 4.60195 13.65C4.93828 14.0684 5.56172 14.0684 5.89805 13.65ZM5.25 3.5C5.71413 3.5 6.15925 3.68437 6.48744 4.01256C6.81563 4.34075 7 4.78587 7 5.25C7 5.71413 6.81563 6.15925 6.48744 6.48744C6.15925 6.81563 5.71413 7 5.25 7C4.78587 7 4.34075 6.81563 4.01256 6.48744C3.68437 6.15925 3.5 5.71413 3.5 5.25C3.5 4.78587 3.68437 4.34075 4.01256 4.01256C4.34075 3.68437 4.78587 3.5 5.25 3.5Z" fill="#1F6B4A"/>
+</g>
+</svg>
+`,Pt=`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#1f8964"/><path d="m6.5 11.2 3 3 6-6.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,Ft=class{constructor(e,t){this.loc=t,this.manualOpen=!1,this.findBound=new WeakSet,this.suggestOpen=!1,this.suggestKey=``,this.suggestBound=new WeakSet,this.lookup=null;let n=t=>`#${e}${t}`;this.ids={street:n(`streetAddress1`),street2:n(`streetAddress2`),city:n(`city`),postcode:n(`postalCode`),phone:n(`phone`),country:n(`country`),required:[n(`streetAddress1`),n(`city`),n(`postalCode`)]},document.addEventListener(`click`,e=>{let t=e.target,n=!!this.lookup?.contains(t);n&&/Find/.test(t.closest?.(`button`)?.textContent??``)?this.suggestOpen=!0:!n&&!t.closest?.(`.exp-address`)&&this.suggestOpen&&(this.suggestOpen=!1,f())})}texts(e){let t=y(`button`,/^Find (my )?address$/,e);v(t,`Find my address`),t&&!this.findBound.has(t)&&(this.findBound.add(t),t.addEventListener(`click`,()=>L(`find_address`,`Find my address`,this.loc))),v(y(`label, p, span`,/^Type your post ?code to find address$/i,e),`Find your address with post code`)}mount(e,t){let{street:n,city:r,postcode:i,phone:a,country:o,required:s}=this.ids,c=e.querySelector(n),l=e.querySelector(`select[name="lookupAddress"]`)?.closest(`div.space-y-3`);if(!c||!l)return;m(l,`data-exp-lookup`),this.lookup=l,this.texts(l);let u=l.querySelector(`select[name="lookupAddress"]`);g(u?.closest(`div.space-y-1\\.5`)),u&&this.suggestions(l,u);for(let e of Array.from(l.children)){let t=e.textContent?.trim()??``;/^Address applied/.test(t)||/^Selected address/.test(t)||/isn't listed/.test(t)?g(e):e.classList.contains(`min-h-[1.25rem]`)&&(!e.querySelector(`p:not(.sr-only)`)||/addresse?s? found/.test(t)?g(e):h(e,`data-exp-hide`))}let d=new Set;for(let t of s){let n=e.querySelector(t),r=n?.closest(`div.grid`);if(!(!n||!r))if(r.querySelector(a)){m(r,`data-exp-phone-row`);let e=Array.from(r.children).find(e=>e.contains(n));e&&d.add(e)}else d.add(r)}let p=d.values().next().value?.previousElementSibling;p&&/^OR$/i.test(p.textContent?.trim()??``)&&g(p),[...d].some(e=>e.querySelector(`[aria-invalid="true"]`))&&(this.manualOpen=!0);let v=s.every(t=>e.querySelector(t)?.value.trim()),y=[...d].pop();for(let e of d)m(e,`data-exp-manual`,this.manualOpen?`open`:`closed`),e===y?m(e,`data-exp-manual-last`):h(e,`data-exp-manual-last`);let x=e.querySelector(`.exp-address`);if(x||(x=b(`
+        <div class="exp-address">
+          <div class="exp-address__card">
+            ${Pt}
+            <div class="exp-address__text"><p class="exp-address__line1"></p><p class="exp-address__line2"></p><div class="exp-delivery-line" hidden></div></div>
+            <button type="button" class="exp-link exp-address__edit">Edit</button>
+          </div>
+          <div class="exp-address__or"><span>OR</span></div>
+          <button type="button" class="exp-link exp-address__manual">Enter address manually</button>
+        </div>`),x.querySelector(`.exp-address__edit`).addEventListener(`click`,()=>{L(`address_edit`,`Edit`,this.loc),this.editAddress(e)}),x.querySelector(`.exp-address__manual`).addEventListener(`click`,()=>{this.manualOpen=!this.manualOpen,this.suggestOpen=!1,L(`address_manual`,this.manualOpen?`Opened`:`Closed`,this.loc),f()}),l.after(x),t.addEventListener(`click`,t=>{t.target.closest(`button[type="submit"]`)&&(!x?.isConnected||e.hasAttribute(`data-exp-hide`)||s.some(t=>!e.querySelector(t)?.value.trim())&&this.openManual())},!0)),l.nextElementSibling!==x&&l.after(x),m(x,`data-exp-filled`,String(v&&!this.manualOpen)),m(x,`data-exp-open`,String(this.manualOpen)),v){let t=t=>e.querySelector(t)?.value.trim(),a=e.querySelector(o)?.selectedOptions[0]?.textContent?.trim();_(x.querySelector(`.exp-address__line1`),[t(n),t(this.ids.street2)].filter(Boolean).join(`, `)),_(x.querySelector(`.exp-address__line2`),[t(r),t(i),a].filter(Boolean).join(`, `))}}suggestions(e,t){let n=e.querySelector(`input[name="postcode"]`),r=n?.parentElement;if(!n||!r)return;let i=r.querySelector(`.exp-suggest`);i||(i=b(`<div class="exp-suggest" role="listbox" aria-label="Addresses found"></div>`),i.addEventListener(`mousedown`,e=>e.preventDefault()),i.addEventListener(`click`,e=>{let n=e.target.closest(`.exp-suggest__item`);n?.dataset.value&&(Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,`value`).set.call(t,n.dataset.value),t.dispatchEvent(new Event(`change`,{bubbles:!0})),L(`address_select`,`Address selected`,this.loc),this.suggestOpen=!1,f())}),r.append(i)),this.suggestBound.has(n)||(this.suggestBound.add(n),n.addEventListener(`focus`,()=>{this.suggestOpen=!0,f()}),n.addEventListener(`keydown`,e=>{e.key!==`Escape`&&e.key!==`Enter`||(this.suggestOpen=e.key===`Enter`,f())}));let a=Array.from(t.options).filter(e=>e.value),o=a.map(e=>e.value).join(`|`);o!==this.suggestKey&&(this.suggestKey=o,this.suggestOpen=!0,i.replaceChildren(...a.map(e=>{let t=b(`<button type="button" class="exp-suggest__item" role="option">${Nt}<span></span></button>`);return t.dataset.value=e.value,t.querySelector(`span`).textContent=e.textContent?.trim()??``,t})));let s=a.length>0&&!t.value&&this.suggestOpen;m(i,`data-exp-open`,String(s))}editAddress(e){let t=e.querySelector(`[data-exp-lookup]`),n=Array.from(t?.children??[]).find(e=>/^Selected address/.test(e.textContent?.trim()??``))?.querySelector(`button`);if(!n){this.openManual();return}n.click(),this.manualOpen=!1,this.suggestOpen=!0,t?.querySelector(`input[name="postcode"]`)?.focus(),f()}openManual(){this.manualOpen=!0,f()}},It=`<svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4.5 4.3 7.8 11 1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,Lt=`Please enter a valid Postcode`,Rt=class{constructor(){this.shipping=new Ft(``,`Delivery Address`),this.billingAddress=new Ft(`billing-`,`Billing Address`),this.postcodeBound=new WeakSet,this.prefilled=!1,this.wasBusiness=!1,p(jt),d(()=>this.mount())}mount(){if(w()!==`contact`)return;let e=T();e&&(m(e,`data-exp-delivery`),this.revealAll(e),this.yourName(e),this.trimFields(e),this.renameTexts(e),this.shipping.mount(Q(e),e),this.postcode(e,`#postalCode`,!0),this.yesOnly(`business-customer`),this.yesOnly(`fitters`),this.prefill(e),this.price(e),this.billing(e),this.company(e))}formState(e){let t=Object.keys(e).find(e=>e.startsWith(`__reactFiber$`)),n=t?e[t]:null;for(let e=0;n&&e<10;e++,n=n.return){if(typeof n.type!=`function`)continue;let e=Bt(n.type);if(e!==void 0){if(e===null)return null;for(let t of[n,n.alternate]){let n=t&&Vt(t,e);if(n)return n}return null}}return null}revealAll(e){e.querySelector(`#streetAddress1`)||e.querySelector(`div[class*="bg-muted/40"]`)||this.formState(e)?.setRevealRest(!0)}postcode(e,t,n){let r=e.querySelector(t),i=r?.parentElement;if(!r||!i)return;i.querySelector(`.exp-postcode-ok`)||i.append(b(`<span class="exp-postcode-ok" aria-hidden="true">${Mt}</span>`)),n&&!this.postcodeBound.has(r)&&(this.postcodeBound.add(r),r.addEventListener(`blur`,()=>{let t=r.value.trim();!t||O.test(t)||this.formState(e)?.setErrors(e=>({...e,postalCode:Lt}))}));let a=r.classList.contains(`border-destructive`);m(i,`data-exp-postcode`,String(!a&&O.test(r.value.trim())))}yourName(e){let t=e.querySelector(`#firstName`),n=e.querySelector(`#lastName`),r=e.querySelector(`#marketingOptIn`)?.closest(`div.flex.items-center.gap-3`)??e.querySelector(`#checkout-email`)?.closest(`div.space-y-1\\.5`),i=e.querySelector(`.exp-your-name`);if(!t||!n||!r){i?.remove(),h(t?.closest(`div.grid`),`data-exp-hide`);return}if(g(t.closest(`div.grid`)),!i){let t=(e,t,n)=>`
         <div class="exp-your-name__field">
           <input type="text" id="exp-${e}" data-mirror="${e}" placeholder="${t}" aria-label="${t}" autocomplete="${n}" maxlength="32">
           <p class="exp-your-name__error text-sm text-destructive" hidden></p>
@@ -1388,130 +1699,63 @@ html[data-exp-page] .exp-address__manual {
             ${t(`firstName`,`First Name`,`given-name`)}
             ${t(`lastName`,`Last Name`,`family-name`)}
           </div>
-        </div>`),i.addEventListener(`input`,t=>{let n=t.target,r=e.querySelector(`#${n.dataset.mirror}`);r&&(Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,`value`).set.call(r,n.value),r.dispatchEvent(new Event(`input`,{bubbles:!0})))})}r.nextElementSibling!==i&&r.after(i);for(let e of[t,n]){let t=i.querySelector(`[data-mirror="${e.id}"]`);t.className!==e.className&&(t.className=e.className),document.activeElement!==t&&t.value!==e.value&&(t.value=e.value);let n=e.getAttribute(`aria-invalid`);n?t.setAttribute(`aria-invalid`,n):t.removeAttribute(`aria-invalid`);let r=e.closest(`div.space-y-1\\.5`)?.querySelector(`p.text-destructive`),a=t.nextElementSibling;_(a,r?.textContent?.trim()??``),a.hidden=!r}}trimFields(e){m(y(`p`,/Login/,e),`data-exp-desktop-hide`),g(document.querySelector(`#createAccount`)?.closest(`div.flex`)),g(y(`button`,/^Company/,e)?.parentElement);let t=y(`div`,`Billing Address`,e)?.closest(`section`),n=y(`button[role="radio"]`,/^Same as shipping address/,t??e);this.hideWhile(t,n?.getAttribute(`aria-checked`)===`true`),g(document.querySelector(`#delivery-note`)?.closest(`div.space-y-1\\.5`));for(let t of e.querySelectorAll(`div.border-b`))!t.textContent?.trim()&&!t.querySelector(`input, select, textarea, button`)&&g(t)}hideWhile(e,t){if(!e)return;let n=e.querySelector(`[aria-invalid="true"], p.text-destructive`);t&&!n?g(e):h(e,`data-exp-hide`)}renameTexts(e){_(y(`div`,`Communication Information`,e),`Contact information`),_(y(`div`,/^(Shipping Address|Delivery address)$/,e),`Delivery address`);let t=e.querySelector(`[data-exp-actions]`),n=t?.querySelector(`button[type="submit"]`);n&&/^Continue/.test(n.textContent?.trim()??``)&&v(n,`Continue to shipping`),v(t?.querySelector(`a`),`Return to cart`);let r=y(`button`,/^Find (my )?address$/,e);v(r,`Find my address`),r&&!this.findBound.has(r)&&(this.findBound.add(r),r.addEventListener(`click`,()=>E(`find_address`,`Find my address`,`Delivery Address`))),v(y(`label, p, span`,/^Type your post ?code to find address$/i,e),`Find your address with post code`)}address(e){let t=e.querySelector(`#streetAddress1`),n=e.querySelector(`select[name="lookupAddress"]`)?.closest(`div.space-y-3`);if(!t||!n)return;m(n,`data-exp-lookup`);let r=n.querySelector(`select[name="lookupAddress"]`);g(r?.closest(`div.space-y-1\\.5`)),r&&this.suggestions(n,r);for(let e of Array.from(n.children)){let t=e.textContent?.trim()??``;/^Address applied/.test(t)||/^Selected address/.test(t)||/isn't listed/.test(t)?g(e):e.classList.contains(`min-h-[1.25rem]`)&&(!e.querySelector(`p:not(.sr-only)`)||/addresse?s? found/.test(t)?g(e):h(e,`data-exp-hide`))}let i=new Set;for(let t of[`#streetAddress1`,`#city`,`#postalCode`]){let n=e.querySelector(t),r=n?.closest(`div.grid`);if(!(!n||!r))if(r.querySelector(`#phone`)){m(r,`data-exp-phone-row`);let e=Array.from(r.children).find(e=>e.contains(n));e&&i.add(e)}else i.add(r)}let a=i.values().next().value?.previousElementSibling;a&&/^OR$/i.test(a.textContent?.trim()??``)&&g(a),[...i].some(e=>e.querySelector(`[aria-invalid="true"]`))&&(this.manualOpen=!0);let o=Y.every(t=>e.querySelector(t)?.value.trim()),s=[...i].pop();for(let e of i)m(e,`data-exp-manual`,this.manualOpen?`open`:`closed`),e===s?m(e,`data-exp-manual-last`):h(e,`data-exp-manual-last`);let c=e.querySelector(`.exp-address`);if(c||(c=b(`
-        <div class="exp-address">
-          <div class="exp-address__card">
-            ${Fe}
-            <div class="exp-address__text"><p class="exp-address__line1"></p><p class="exp-address__line2"></p></div>
-            <button type="button" class="exp-link exp-address__edit">Edit</button>
-          </div>
-          <div class="exp-address__or"><span>OR</span></div>
-          <button type="button" class="exp-link exp-address__manual">Enter address manually</button>
-        </div>`),c.querySelector(`.exp-address__edit`).addEventListener(`click`,()=>{E(`address_edit`,`Edit`,`Delivery Address`),this.editAddress(e)}),c.querySelector(`.exp-address__manual`).addEventListener(`click`,()=>{this.manualOpen=!this.manualOpen,E(`address_manual`,this.manualOpen?`Opened`:`Closed`,`Delivery Address`),f()}),n.after(c),e.addEventListener(`click`,t=>{t.target.closest(`button[type="submit"]`)&&Y.some(t=>!e.querySelector(t)?.value.trim())&&this.openManual()},!0)),n.nextElementSibling!==c&&n.after(c),m(c,`data-exp-filled`,String(o&&!this.manualOpen)),m(c,`data-exp-open`,String(this.manualOpen)),o){let t=t=>e.querySelector(t)?.value.trim(),n=e.querySelector(`#country`)?.selectedOptions[0]?.textContent?.trim();_(c.querySelector(`.exp-address__line1`),[t(`#streetAddress1`),t(`#streetAddress2`)].filter(Boolean).join(`, `)),_(c.querySelector(`.exp-address__line2`),[t(`#city`),t(`#postalCode`),n].filter(Boolean).join(`, `))}}suggestions(e,t){let n=e.querySelector(`input[name="postcode"]`),r=n?.parentElement;if(!n||!r)return;let i=r.querySelector(`.exp-suggest`);i||(i=b(`<div class="exp-suggest" role="listbox" aria-label="Addresses found"></div>`),i.addEventListener(`mousedown`,e=>e.preventDefault()),i.addEventListener(`click`,e=>{let n=e.target.closest(`.exp-suggest__item`);n?.dataset.value&&(Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,`value`).set.call(t,n.dataset.value),t.dispatchEvent(new Event(`change`,{bubbles:!0})),E(`address_select`,`Address selected`,`Delivery Address`),this.suggestOpen=!1,f())}),r.append(i)),this.suggestBound.has(n)||(this.suggestBound.add(n),n.addEventListener(`focus`,()=>{this.suggestOpen=!0,f()}),n.addEventListener(`keydown`,e=>{e.key!==`Escape`&&e.key!==`Enter`||(this.suggestOpen=e.key===`Enter`,f())}));let a=Array.from(t.options).filter(e=>e.value),o=a.map(e=>e.value).join(`|`);o!==this.suggestKey&&(this.suggestKey=o,this.suggestOpen=!0,i.replaceChildren(...a.map(e=>{let t=b(`<button type="button" class="exp-suggest__item" role="option">${Ne}<span></span></button>`);return t.dataset.value=e.value,t.querySelector(`span`).textContent=e.textContent?.trim()??``,t})));let s=a.length>0&&!t.value&&this.suggestOpen;m(i,`data-exp-open`,String(s))}editAddress(e){let t=e.querySelector(`[data-exp-lookup]`),n=Array.from(t?.children??[]).find(e=>/^Selected address/.test(e.textContent?.trim()??``))?.querySelector(`button`);if(!n){this.openManual();return}n.click(),this.manualOpen=!1,this.suggestOpen=!0,t?.querySelector(`input[name="postcode"]`)?.focus(),f()}openManual(){this.manualOpen=!0,f()}yesOnly(e){let t=document.querySelector(`#${e}-yes`),n=document.querySelector(`#${e}-no`),r=t?.closest(`div.grid`);if(!t||!n||!r)return;m(r,`data-exp-yes-only`);let i=n.closest(`div.flex.items-center.gap-2`);[t,n].some(e=>e.getAttribute(`aria-checked`)===`true`)?g(i):h(i,`data-exp-hide`);let a=t.closest(`div.flex.items-center.gap-2`);!a||a.dataset.expBound||(a.dataset.expBound=`1`,a.addEventListener(`click`,e=>{t.getAttribute(`aria-checked`)===`true`&&(e.preventDefault(),e.stopPropagation(),n.click())},!0))}estimate(){let e=document.querySelector(`[data-exp-delivery] div[class*="bg-success/10"]`),t=document.querySelector(`[data-exp-summary-card="desktop"]`),n=document.querySelector(`.exp-estimate`);if(!e||!t){n?.remove();return}m(e,`data-exp-estimate-source`),n||(n=b(`
-        <div class="exp-estimate">${Ie}<div><p class="exp-estimate__title"><span class="exp-estimate__label"></span> <b></b></p><p class="exp-estimate__note"></p></div></div>`),t.after(n),O(n,`estimate_view`,`Estimated Delivery by`,`Order Summary`));let[r,i]=Array.from(e.querySelectorAll(`p`)),a=r?.querySelector(`span`)?.textContent?.trim()??``,o=(r?.textContent??``).replace(a,``).trim();_(n.querySelector(`.exp-estimate__label`),o),_(n.querySelector(`b`),a),_(n.querySelector(`.exp-estimate__note`),i?.textContent?.trim()??``)}},Z=new WeakMap,ze=e=>{if(Z.has(e))return Z.get(e);let t=Function.prototype.toString.call(e),n=t.indexOf(`revealRest:`);if(n<0)return;let r=null,i=/^revealRest:([\w$]+)/.exec(t.slice(n))?.[1],a=[...t.slice(Math.max(0,n-400),n).matchAll(/\berrors:([\w$]+)/g)].pop()?.[1],o=[...t.matchAll(/\[([\w$]+),[\w$]+\]=\(0,[\w$]+\.useState\)/g)],s=o.findIndex(e=>e[1]===a),c=o.findIndex(e=>e[1]===i);return i&&a&&s>=0&&c>s&&o.slice(s,c).every((e,n)=>{let r=t.slice(e.index+e[0].length,o[s+n+1].index);return!/\.use[A-Z]|\buse[A-Z]\w*\(/.test(r)})&&(r=c-s),Z.set(e,r),r},Be=(e,t)=>{let n=Ve(e,`revealRest`);if(!n||!n.errors||typeof n.errors!=`object`)return null;let r=[];for(let t=e.memoizedState;t&&typeof t==`object`&&`next`in t;t=t.next)r.push(t);let i=r.findIndex(e=>e.memoizedState===n.errors),a=r[i],o=r[i+t];return i>=0&&typeof a.queue?.dispatch==`function`&&typeof o?.queue?.dispatch==`function`&&o.memoizedState===n.revealRest?{setErrors:a.queue.dispatch,setRevealRest:o.queue.dispatch}:null},Ve=(e,t)=>{let n=[e.child];for(let e=0;n.length&&e<5e3;e++){let e=n.pop();if(!e)continue;let r=e.memoizedProps;if(r&&typeof r==`object`&&t in r)return r;n.push(e.sibling,e.child)}return null},He=`/* ---------- Delivery date card (4102:4403) ---------- */
+        </div>`),i.addEventListener(`input`,t=>{let n=t.target,r=e.querySelector(`#${n.dataset.mirror}`);r&&$(r,n.value)})}r.nextElementSibling!==i&&r.after(i);for(let e of[t,n]){let t=i.querySelector(`[data-mirror="${e.id}"]`);t.className!==e.className&&(t.className=e.className),document.activeElement!==t&&t.value!==e.value&&(t.value=e.value);let n=e.getAttribute(`aria-invalid`);n?t.setAttribute(`aria-invalid`,n):t.removeAttribute(`aria-invalid`);let r=e.closest(`div.space-y-1\\.5`)?.querySelector(`p.text-destructive`),a=t.nextElementSibling;_(a,r?.textContent?.trim()??``),a.hidden=!r}}trimFields(e){m(y(`p`,/Login/,e),`data-exp-desktop-hide`),g(document.querySelector(`#createAccount`)?.closest(`div.flex`)),g(y(`button`,/^Company/,Q(e))?.parentElement),g(document.querySelector(`#delivery-note`)?.closest(`div.space-y-1\\.5`));for(let t of e.querySelectorAll(`div.border-b`))!t.textContent?.trim()&&!t.querySelector(`input, select, textarea, button`)&&g(t)}renameTexts(e){_(y(`div`,`Communication Information`,e),`Contact information`),_(y(`div`,/^(Shipping Address|Delivery address)$/,e),`Delivery address`);let t=e.querySelector(`[data-exp-actions]`),n=t?.querySelector(`button[type="submit"]`);n&&/^Continue/.test(n.textContent?.trim()??``)&&v(n,`Continue to shipping`),v(t?.querySelector(`a`),`Return to cart`)}yesOnly(e){let t=document.querySelector(`#${e}-yes`),n=document.querySelector(`#${e}-no`),r=t?.closest(`div.grid`);if(!t||!n||!r)return;m(r,`data-exp-yes-only`);let i=n.closest(`div.flex.items-center.gap-2`);[t,n].some(e=>e.getAttribute(`aria-checked`)===`true`)?g(i):h(i,`data-exp-hide`);let a=t.closest(`div.flex.items-center.gap-2`);!a||a.dataset.expBound||(a.dataset.expBound=`1`,a.addEventListener(`click`,e=>{t.getAttribute(`aria-checked`)===`true`&&(e.preventDefault(),e.stopPropagation(),n.click())},!0))}prefill(e){let t=e.querySelector(`[data-exp-lookup] input[name="postcode"]`);if(t&&(this.postcodeBound.has(t)||(this.postcodeBound.add(t),t.addEventListener(`input`,f)),!this.prefilled&&(this.prefilled=!0,!(t.value||e.querySelector(`#postalCode`)?.value))))try{let e=A(localStorage.getItem(`how_delivery_postcode`)?.replace(/"/g,``));e&&$(t,e)}catch{}}price(e){let t=e.querySelector(`#postalCode`),n=le(),r=n?be(n,j()):void 0,i=[];if(n&&r){let{label:e,text:t}=Ve(n,r.date),a=e===`Delivery time`?`a`:`a different`;i.push(`Delivery cost ${x(r.price)}`),t&&i.push(`${e}: ${t}`,`You can choose ${a} date at the Shipping step`)}else r===null&&i.push(Ne);let a=Q(e).querySelector(`.exp-address`),o=!!(n&&r!==void 0&&!t?.value.trim())&&a?.getAttribute(`data-exp-open`)!==`true`;m(a,`data-exp-quoted`,String(o)),o&&(_(a.querySelector(`.exp-address__line1`),`Delivery to ${n}`),_(a.querySelector(`.exp-address__line2`),``)),g(e.querySelector(`div[class*="bg-success/10"]`));let s=t?.closest(`[data-exp-manual]`);s&&!s.querySelector(`.exp-delivery-line`)&&s.append(b(`<div class="exp-delivery-line exp-delivery-line--manual" hidden></div>`)),Q(e).querySelectorAll(`.exp-delivery-line`).forEach(e=>{e.dataset.key!==i.join(`|`)&&(e.dataset.key=i.join(`|`),e.replaceChildren(...i.map(e=>{let t=document.createElement(`p`);return t.textContent=e,t}))),m(e,`data-exp-off`,String(r===null)),e.hidden!==!i.length&&(e.hidden=!i.length)})}billing(e){let t=e.querySelector(`[data-checkout-section="billing"]`)??y(`div`,`Billing Address`,e)?.closest(`section`),n=t?.querySelectorAll(`[role="radiogroup"] > button[role="radio"]`),r=e.querySelectorAll(`[data-exp-yes-only]`),i=r[r.length-1],a=e.querySelector(`.exp-billing`);if(!t||n?.length!==2||!i){a?.remove(),h(t,`data-exp-hide`),h(t?.querySelector(`[role="radiogroup"]`),`data-exp-hide`);return}a||(a=b(`
+        <div class="exp-billing">
+          <p>Billing address is the same as delivery</p>
+          <label>
+            <input type="checkbox" class="exp-billing__input" aria-label="Billing address is the same as delivery">
+            <span class="exp-billing__box" aria-hidden="true">${It}</span>
+            <span>Yes</span>
+          </label>
+        </div>`),a.querySelector(`input`).addEventListener(`change`,t=>{let n=t.target.checked;e.querySelectorAll(`[data-checkout-section="billing"] [role="radiogroup"] > button[role="radio"]`)[+!n]?.click(),f()})),i.nextElementSibling!==a&&i.after(a);let o=n[0].getAttribute(`aria-checked`)===`true`,s=a.querySelector(`input`);if(s.checked!==o&&(s.checked=o),_(y(`div`,/^Billing address$/i,t),`Billing address`),g(t.querySelector(`[role="radiogroup"]`)),o){g(t);return}h(t,`data-exp-hide`),this.billingName(t),this.billingAddress.mount(t,e),this.postcode(e,`#billing-postalCode`,!1);let c=y(`button`,/^Company/,t),l=t.querySelector(`#billing-companyName, input[name="companyName"]`),u=e.querySelector(`#business-customer-yes`)?.getAttribute(`aria-checked`)===`true`,d=c?.parentElement;m(d,`data-exp-billing-company`),u||l?.value?(h(d,`data-exp-hide`),!l&&c?.getAttribute(`aria-expanded`)!==`true`&&c?.click()):g(d)}billingName(e){let t=e.querySelector(`#billing-firstName`),n=e.querySelector(`#billing-lastName`),r=t?.closest(`div.grid`);!t||!n||!r?.contains(n)||(m(r,`data-exp-billing-name`),v(e.querySelector(`label[for="billing-firstName"]`),`Your Name`),m(t,`aria-label`,`First Name`),m(n,`aria-label`,`Last Name`))}company(e){let t=e.querySelector(`#business-customer-yes`),n=t?.closest(`[data-exp-yes-only]`),r=t?.getAttribute(`aria-checked`)===`true`,i=Q(e),a=i.querySelector(`#companyName`),o=e.querySelector(`.exp-company`);if(!r||!n){this.wasBusiness&&a?.value&&$(a,``),this.wasBusiness=!1,o?.remove();return}if(this.wasBusiness=!0,!a){let e=y(`button`,/^Company/,i);e?.getAttribute(`aria-expanded`)===`false`&&e.click();return}o||(o=b(`
+        <div class="exp-company">
+          <label class="exp-company__label" for="exp-companyName">Company (optional)</label>
+          <input type="text" id="exp-companyName" placeholder="Company" autocomplete="organization" maxlength="${a.maxLength>0?a.maxLength:32}">
+        </div>`),o.addEventListener(`input`,t=>{let n=Q(e).querySelector(`#companyName`);n&&$(n,t.target.value)})),n.nextElementSibling!==o&&n.after(o);let s=o.querySelector(`input`);s.className!==a.className&&(s.className=a.className),document.activeElement!==s&&s.value!==a.value&&(s.value=a.value)}},Q=e=>e.querySelector(`[data-checkout-section="shipping"]`)??e,$=(e,t)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,`value`).set.call(e,t),e.dispatchEvent(new Event(`input`,{bubbles:!0}))},zt=new WeakMap,Bt=e=>{if(zt.has(e))return zt.get(e);let t=Function.prototype.toString.call(e),n=t.indexOf(`revealRest:`);if(n<0)return;let r=null,i=/^revealRest:([\w$]+)/.exec(t.slice(n))?.[1],a=[...t.slice(Math.max(0,n-400),n).matchAll(/\berrors:([\w$]+)/g)].pop()?.[1],o=[...t.matchAll(/\[([\w$]+),[\w$]+\]=\(0,[\w$]+\.useState\)/g)],s=o.findIndex(e=>e[1]===a),c=o.findIndex(e=>e[1]===i);return i&&a&&s>=0&&c>s&&o.slice(s,c).every((e,n)=>{let r=t.slice(e.index+e[0].length,o[s+n+1].index);return!/\.use[A-Z]|\buse[A-Z]\w*\(/.test(r)})&&(r=c-s),zt.set(e,r),r},Vt=(e,t)=>{let n=Ht(e,`revealRest`);if(!n||!n.errors||typeof n.errors!=`object`)return null;let r=[];for(let t=e.memoizedState;t&&typeof t==`object`&&`next`in t;t=t.next)r.push(t);let i=r.findIndex(e=>e.memoizedState===n.errors),a=r[i],o=r[i+t];return i>=0&&typeof a.queue?.dispatch==`function`&&typeof o?.queue?.dispatch==`function`&&o.memoizedState===n.revealRest?{setErrors:a.queue.dispatch,setRevealRest:o.queue.dispatch}:null},Ht=(e,t)=>{let n=[e.child];for(let e=0;n.length&&e<5e3;e++){let e=n.pop();if(!e)continue;let r=e.memoizedProps;if(r&&typeof r==`object`&&t in r)return r;n.push(e.sibling,e.child)}return null},Ut=`/* ---------- Delivery date (4575:3219 desktop, 4575:3612 mobile) ---------- */
+/* Starts under the radio, 30px left of the method text. */
 .exp-date {
   display: flex;
-  align-items: center;
   gap: 12px;
-  /* Starts under the radio, 30px left of the method text (4102:4580). */
-  margin: 0 0 12px -30px;
-  padding: 10px 16px;
-  border-radius: 4px;
-  background: var(--exp-success-bg);
-}
-
-.exp-date__text {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.exp-date__text p {
-  margin: 0;
-}
-
-.exp-date__label {
-  color: var(--exp-muted);
-  font-size: 11px;
-  line-height: 16px;
-}
-
-.exp-date__value {
-  color: var(--exp-text);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 18px;
-  white-space: nowrap;
-}
-
-.exp-date__change {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--exp-cta);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.exp-date__change svg {
-  transform: rotate(-90deg);
-  transition: transform 0.2s;
-}
-
-.exp-date[data-exp-open='true'] .exp-date__change svg {
-  transform: rotate(0deg);
-}
-
-/* The design drops the "Preferred Delivery Date" line (the card above shows
-   it). The site's note that the date is not guaranteed stays, under the card
-   while the calendar is folded and under the calendar once it is open. */
-[data-exp-shipping] [data-exp-calendar] {
-  display: flex;
-  flex-direction: column;
-}
-
-[data-exp-shipping] [data-exp-calendar] > div:first-child,
-[data-exp-shipping] [data-exp-calendar='closed'] > :not(p) {
-  display: none;
-}
-
-[data-exp-shipping] [data-exp-calendar] > p {
-  order: 1;
-  margin: 0 !important;
-}
-
-[data-exp-shipping] [data-exp-calendar='open'] > p {
-  margin-top: 16px !important;
-}
-
-/* ---------- Open calendar (4102:5099) ---------- */
-/* The card turns into the "Choose your delivery date" heading under a line;
-   picking a day closes it again, so there is no Change button. */
-.exp-date[data-exp-open='true'] {
-  margin-bottom: 20px;
-  padding: 20px 0 0;
+  margin: 0 0 20px -30px;
+  padding-top: 20px;
   border-top: 1px solid #e5e7eb;
-  border-radius: 0;
-  background: none;
 }
 
-.exp-date[data-exp-open='true'] .exp-date__change {
-  display: none;
+.exp-date svg {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
 }
 
-.exp-date[data-exp-open='true'] .exp-date__label {
-  color: var(--exp-text);
+.exp-date p {
+  margin: 0;
+  color: var(--exp-muted);
   font-size: 12px;
+  line-height: 18px;
+}
+
+.exp-date p.exp-date__title {
+  margin-bottom: 5px;
+  color: var(--exp-text);
   font-weight: 600;
   line-height: 21px;
 }
 
-.exp-date[data-exp-open='true'] .exp-date__value {
-  margin-top: 5px;
-  color: var(--exp-muted);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  white-space: normal;
+/* Our heading replaces the site's date line and note. */
+[data-exp-shipping] [data-exp-calendar] > :not([role='application']) {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .exp-date {
+    padding-top: 0;
+    border-top: 0;
+  }
 }
 
 /* The site's calendars (delivery date and pickup day) share the look:
    full width from the radio, like the date card. */
-html[data-exp-step='shipping'] [data-exp-calendar='open'] > [role='application'],
+html[data-exp-step='shipping'] [data-exp-calendar] > [role='application'],
 html[data-exp-step='shipping'] [data-exp-shipping] div.space-y-3 > [role='application'] {
   width: calc(100% + 30px);
   max-width: none;
@@ -1601,35 +1845,40 @@ html[data-exp-step='shipping'] [data-exp-shipping] div.space-y-3 > [role='applic
   visibility: hidden;
 }
 
-/* ---------- Delivery instructions (4102:4403) ---------- */
-.exp-comments-toggle {
+/* The label sits on the field: the section's own 32px gap goes. */
+[data-exp-shipping] .exp-comments-title + [data-exp-comments]:not([hidden]) {
+  margin-top: 8px;
+}
+
+/* Method descriptions (4571:3264). */
+[data-exp-shipping] [role='radio'] span.mt-1.block {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* ---------- Delivery address line (4571:3265) ---------- */
+.exp-deliver-to {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  padding: 0 0 20px;
-  border: 0;
-  border-bottom: 1px solid var(--exp-border);
-  background: none;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 4px;
+  color: var(--exp-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+html[data-exp-page] .exp-deliver-to .exp-link {
+  color: inherit;
+  font-size: 12px;
+}
+
+/* ---------- Delivery instructions (4102:4403) ---------- */
+.exp-comments-title {
+  display: block;
   color: var(--exp-text);
-  font: inherit;
   font-size: 14px;
   font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-}
-
-.exp-comments-toggle[data-exp-open='true'] {
-  padding-bottom: 12px;
-  border-bottom: 0;
-}
-
-.exp-comments-toggle[data-exp-open='true'] svg {
-  transform: rotate(180deg);
-}
-
-[data-exp-shipping] [data-exp-comments='closed'] {
-  display: none;
+  line-height: 25px;
 }
 
 [data-exp-shipping] [data-exp-comments] > label {
@@ -1697,29 +1946,65 @@ html[data-exp-step='shipping'] [data-exp-shipping] div.space-y-3 > [role='applic
   top: -2.21%;
   left: -2.21%;
 }
-`,Ue=`<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="team-leader (1) 2">
-<path id="Vector" d="M15.6186 18.5996C15.6186 19.5587 16.3961 20.3362 17.3553 20.3362C18.3144 20.3362 19.0919 19.5587 19.0919 18.5996C19.0919 17.6404 18.3144 16.863 17.3553 16.863C16.3961 16.863 15.6186 17.6404 15.6186 18.5996ZM15.6186 18.5996L15.6184 5.44012C15.6184 4.48103 14.8409 3.70349 13.8817 3.70349H12.1451M15.6186 18.5996L8.9319 18.5995M5.24237 18.5995H3.80843C2.84929 18.5995 2.0718 17.822 2.0718 16.8629V13.2594M1.20312 3.70803H10.4073M1.20312 7.1813H8.67065M1.20312 10.6546H6.93401M15.6184 8.04947H18.2299C18.7747 8.04947 19.2879 8.30511 19.6161 8.73992L22.0425 11.955C22.3837 12.407 22.5682 12.9579 22.5682 13.5243V18.5995H19.4333M22.3915 13.0424H15.6186M8.79972 18.5996C8.79972 19.5587 8.02223 20.3362 7.06308 20.3362C6.10394 20.3362 5.32645 19.5587 5.32645 18.5996C5.32645 17.6404 6.10394 16.863 7.06308 16.863C8.02223 16.863 8.79972 17.6404 8.79972 18.5996Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-</g>
-</svg>
-`,We=`<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23.5938" height="23.5938" viewBox="0 0 23.5938 23.5938" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group">
-<path id="Vector" d="M23.0938 23.0938H0.5V6.21875L11.7969 0.5L23.0938 6.21875V23.0938Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path id="Vector_2" d="M10.8594 4.8125H12.7344" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path id="Vector_3" d="M4.79688 17.0938H11.7969V23.0938H4.79688V17.0938Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path id="Vector_4" d="M11.7969 17.0938H18.7969V23.0938H11.7969V17.0938Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path id="Vector_5" d="M8.79688 10.0938H14.7969V17.0938H8.79688V10.0938Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path id="Vector_6" d="M15.2969 17.0938V18.0938" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path id="Vector_7" d="M8.29688 17.0938V18.0938" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path id="Vector_8" d="M11.7969 10.0938V12.0938" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-</g>
-</svg>
-`,Ge=`<svg width="22" height="22" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="1.5" y="3" width="15" height="13.5" rx="1.5" stroke="#1f8964" stroke-width="1.2"/><path d="M1.5 7h15M5.5 1v4M12.5 1v4" stroke="#1f8964" stroke-width="1.2" stroke-linecap="round"/><path d="M4.5 10h1.5M8.25 10h1.5M12 10h1.5M4.5 13h1.5M8.25 13h1.5" stroke="#1f8964" stroke-width="1.2" stroke-linecap="round"/></svg>`,Q=`<svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,Ke=class{constructor(){this.calendarOpen=!1,this.commentsOpen=!1,this.initialDate=``,this.lastDate=``,this.calendarBound=new WeakSet,this.counterBound=new WeakSet,p(He),d(()=>this.mount())}mount(){if(S()!==`shipping`)return;let e=w();e&&(m(e,`data-exp-shipping`),g(y(`div`,`Delivery options`,e)),this.methodIcons(e),this.date(e),this.comments(e),v(e.querySelector(`[data-exp-actions] button:not([type="submit"])`),`Return to delivery`))}methodIcons(e){e.querySelectorAll(`span.flex.items-center.font-semibold`).forEach(e=>{if(e.querySelector(`.exp-method-icon`))return;let t=/pick ?up|collect|warehouse/i.test(e.textContent??``);e.prepend(b(`<span class="exp-method-icon exp-method-icon--${t?`pickup`:`delivery`}" aria-hidden="true"><span>${t?We:Ue}</span></span>`))})}date(e){let t=/^(Selected date|Preferred Delivery Date):\s*/i,n=y(`div`,t,e),r=n?.parentElement;if(!n||!r)return;let i=(n.textContent??``).replace(t,``).trim();this.initialDate||=i,this.lastDate&&i!==this.lastDate&&(this.calendarOpen=!1),this.lastDate=i,m(r,`data-exp-calendar`,this.calendarOpen?`open`:`closed`);let a=e.querySelector(`.exp-date`);a||(a=b(`
-        <div class="exp-date">
-          ${Ge}
-          <div class="exp-date__text"><p class="exp-date__label"></p><p class="exp-date__value"></p></div>
-          <button type="button" class="exp-date__change">Change ${Q}</button>
-        </div>`),a.querySelector(`.exp-date__change`).addEventListener(`click`,()=>{this.calendarOpen=!this.calendarOpen,E(`date_change`,`Change`,`Delivery Options`),f()}),r.before(a)),this.calendarBound.has(r)||(this.calendarBound.add(r),r.addEventListener(`click`,e=>{let t=e.target.closest(`td[role="gridcell"] > div[role="button"]`);!t||t.hasAttribute(`data-unavailable`)||t.hasAttribute(`data-disabled`)||(this.calendarOpen=!1,f())})),m(a,`data-exp-open`,String(this.calendarOpen)),this.calendarOpen?(_(a.querySelector(`.exp-date__label`),`Choose your delivery date`),_(a.querySelector(`.exp-date__value`),`2-man delivery on your selected date.`)):(_(a.querySelector(`.exp-date__label`),i===this.initialDate?`Earliest available delivery date`:`Your delivery date`),_(a.querySelector(`.exp-date__value`),Je(i)))}comments(e){let t=e.querySelector(`#customer-comment`),n=t?.closest(`div.space-y-1\\.5`);if(!t||!n)return;t.value.trim()&&(this.commentsOpen=!0),m(n,`data-exp-comments`,this.commentsOpen?`open`:`closed`),m(t,`placeholder`,`Add any special instructions for delivery`);let r=n.querySelector(`.exp-comments-counter`);r||(r=b(`<span class="exp-comments-counter" aria-live="polite"></span>`),n.append(r));let i=()=>_(r,`${t.value.length}/${t.maxLength>0?t.maxLength:255}`);if(i(),this.counterBound.has(t)||(this.counterBound.add(t),t.addEventListener(`input`,i)),!e.querySelector(`.exp-comments-toggle`)){let e=b(`<button type="button" class="exp-comments-toggle">Delivery instructions (optional) ${Q}</button>`);e.addEventListener(`click`,()=>{this.commentsOpen=!this.commentsOpen,E(`instructions`,this.commentsOpen?`Opened`:`Closed`,`Delivery Instructions`),f()}),n.before(e)}m(e.querySelector(`.exp-comments-toggle`),`data-exp-open`,String(this.commentsOpen))}},qe=[`January`,`February`,`March`,`April`,`May`,`June`,`July`,`August`,`September`,`October`,`November`,`December`],Je=e=>{let t=e.match(/^([A-Za-z]+),?\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?$/),n=t?qe.findIndex(e=>e.startsWith(t[2])):-1;if(!t||n<0)return e;let r=new Date,i=t[4]??String(r.getFullYear()+ +(n<r.getMonth()));return`${t[1]} ${t[3]} ${qe[n]} ${i}`},Ye=`/* Payment step (designs 4102:5773 desktop, 4102:6019 mobile). */
+
+/* ---------- Pickup date and time (4584:8194) ----------
+   The site's own calendar and time slots under our heading. Its "Collecting
+   Monday 4 Jan …" line is hidden: the slot is shown with the order summary. */
+.exp-date--pickup {
+  align-items: center;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.exp-date--pickup p.exp-date__title {
+  margin-bottom: 0;
+}
+
+[data-exp-pickup] > div.text-primary,
+[data-exp-pickup] > label > svg {
+  display: none;
+}
+
+html[data-exp-step='shipping'] [data-exp-shipping] [data-exp-pickup] > label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  margin: 20px 0 0 -30px;
+}
+
+html[data-exp-step='shipping'] [data-exp-shipping] [data-exp-pickup] > label > span {
+  color: var(--exp-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+html[data-exp-step='shipping'] [data-exp-shipping] [data-exp-pickup] > label > select {
+  width: 100%;
+  height: 50px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--exp-border-strong);
+  border-radius: 4px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10.7946' height='6.9308' viewBox='0 0 10.7946 6.9308'%3E%3Cpath transform='matrix(1 0 0 -1 0 6.9308)' fill='%23212529' d='M10.6674 5.08929L5.69866 0.127232C5.61384 0.0424107 5.51339 0 5.39732 0C5.28125 0 5.1808 0.0424107 5.09598 0.127232L0.127232 5.08929C0.0424107 5.17411 0 5.27567 0 5.39397C0 5.51228 0.0424107 5.61384 0.127232 5.69866L1.23884 6.80357C1.32366 6.88839 1.42411 6.9308 1.54018 6.9308C1.65625 6.9308 1.7567 6.88839 1.84152 6.80357L5.39732 3.24777L8.95313 6.80357C9.03795 6.88839 9.13839 6.9308 9.25447 6.9308C9.37054 6.9308 9.47098 6.88839 9.5558 6.80357L10.6674 5.69866C10.7522 5.61384 10.7946 5.51228 10.7946 5.39397C10.7946 5.27567 10.7522 5.17411 10.6674 5.08929Z'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: #495057;
+  font-size: 14px;
+  appearance: none;
+}
+
+/* 16px, or iOS zooms in on focus. */
+@media (max-width: 767px) {
+  html[data-exp-step='shipping'] [data-exp-shipping] [data-exp-pickup] > label > select {
+    font-size: 16px;
+  }
+}
+`,Wt=`<svg width="22" height="22" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="1.5" y="3" width="15" height="13.5" rx="1.5" stroke="#1f8964" stroke-width="1.2"/><path d="M1.5 7h15M5.5 1v4M12.5 1v4" stroke="#1f8964" stroke-width="1.2" stroke-linecap="round"/><path d="M4.5 10h1.5M8.25 10h1.5M12 10h1.5M4.5 13h1.5M8.25 13h1.5" stroke="#1f8964" stroke-width="1.2" stroke-linecap="round"/></svg>`,Gt=class{constructor(){this.counterBound=new WeakSet,p(Ut),d(()=>this.mount())}mount(){if(w()!==`shipping`)return;let e=T();if(!e)return;m(e,`data-exp-shipping`),g(y(`div`,`Delivery options`,e)),this.methodIcons(e);let t=G(e);this.address(e,t),t?.pickup?this.pickup(t.el):t&&this.calendar(t.el),e.querySelectorAll(`.exp-date`).forEach(e=>{e.nextElementSibling?.matches(`[data-exp-calendar], [data-exp-pickup]`)||e.remove()}),this.comments(e,!!t?.pickup),v(e.querySelector(`[data-exp-actions] button:not([type="submit"])`),`Return to delivery`)}methodIcons(e){e.querySelectorAll(`span.flex.items-center.font-semibold`).forEach(e=>{if(e.querySelector(`.exp-method-icon`))return;let t=W(e.textContent);e.prepend(b(`<span class="exp-method-icon exp-method-icon--${t?`pickup`:`delivery`}" aria-hidden="true"><span>${t?kt:Ot}</span></span>`))})}address(e,t){let n=Array.from(e.querySelectorAll(`[role="radio"] span.font-semibold`)).find(e=>e.classList.contains(`items-center`)&&!W(e.textContent)),r=n?.closest(`[role="radio"]`)?.querySelector(`:scope > span.flex-1`),i=M()?.shippingAddress;if(!r)return;let a=r.querySelector(`.exp-deliver-to`);if(!i?.streetAddress1||t?.pickup||/do not ship/i.test(n?.closest(`[role="radio"]`)?.parentElement?.textContent??``)){a?.remove();return}a||(a=b(`<span class="exp-deliver-to"><span></span><button type="button" class="exp-link">Edit</button></span>`),a.querySelector(`button`).addEventListener(`click`,t=>{t.stopPropagation(),L(`shipping_address_edit`,`Edit`,`Delivery Options`),e.querySelector(`[data-exp-actions] button:not([type="submit"])`)?.click()}),a.querySelector(`button`).addEventListener(`keydown`,e=>e.stopPropagation()),r.append(a)),_(a.firstElementChild,`Deliver to ${[i.streetAddress1,i.postalCode].filter(Boolean).join(`, `)}`)}calendar(e){let t=Fe(e)?.parentElement;if(!t?.querySelector(`[role="application"]`))return;let n=Pe(e);n&&Ie(n),m(t,`data-exp-calendar`),!t.previousElementSibling?.classList.contains(`exp-date`)&&t.before(b(`
+        <div class="exp-date">${Wt}<div>
+          <p class="exp-date__title">Choose your delivery date</p>
+          <p class="exp-date__note">We aim for this date and will confirm your delivery slot once dispatched.</p>
+        </div></div>`))}pickup(e){let t=e.querySelector(`[role="application"]`)?.parentElement,n=t?.querySelector(`:scope > label:has(> select)`);!t||!n||(m(t,`data-exp-pickup`),v(n.querySelector(`:scope > span`),`Pickup time`),!t.previousElementSibling?.classList.contains(`exp-date`)&&t.before(b(`
+        <div class="exp-date exp-date--pickup">${Wt}<div>
+          <p class="exp-date__title">Choose your pickup date and time</p>
+        </div></div>`)))}comments(e,t){let n=e.querySelector(`#customer-comment`),r=n?.closest(`div.space-y-1\\.5`);if(!n||!r)return;m(r,`data-exp-comments`),m(n,`placeholder`,`Add any special instructions for delivery`);let i=r.querySelector(`.exp-comments-counter`);i||(i=b(`<span class="exp-comments-counter" aria-live="polite"></span>`),r.append(i));let a=()=>_(i,`${n.value.length}/${n.maxLength>0?n.maxLength:255}`);a(),this.counterBound.has(n)||(this.counterBound.add(n),n.addEventListener(`input`,a));let o=e.querySelector(`.exp-comments-title`);o||(o=b(`<label class="exp-comments-title" for="customer-comment">Delivery instructions (optional)</label>`),r.before(o));for(let e of[o,r])t?g(e):h(e,`data-exp-hide`)}},Kt=`/* Payment step (designs 4102:5773 desktop, 4102:6019 mobile). */
 
 /* The design has no subtitle under "Payment". */
 html[data-exp-step='payment'] [data-exp-columns] h1.text-2xl {
@@ -1872,6 +2157,8 @@ html[data-exp-step='payment'] [data-exp-columns] h1.text-2xl + p {
   padding-bottom: 8px;
 }
 
+/* The site reserves 420px inline while Stripe loads; our smaller inputs
+   leave that space empty once the form is in. */
 [data-exp-pay-body] div[style*='min-height']:has(.StripeElement iframe) {
   min-height: 0 !important;
 }
@@ -2103,7 +2390,7 @@ html[data-exp-step='payment'] [data-exp-pay-actions] [data-exp-pay-button] {
     display: none;
   }
 }
-`,$={locale:`en-GB`,fonts:[{cssSrc:`https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap`}],appearance:{theme:`stripe`,variables:{fontFamily:`Archivo, system-ui, sans-serif`,fontSizeBase:`14px`,colorText:`#212529`,colorTextPlaceholder:`#6c757d`,colorPrimary:`#1f8964`,colorBackground:`#ffffff`,borderRadius:`4px`,spacingGridRow:`12px`,spacingGridColumn:`12px`},rules:{".Label":{fontSize:`14px`,fontWeight:`500`,lineHeight:`24px`,color:`#212529`,marginBottom:`8px`},".Input":{border:`1px solid #ced4da`,boxShadow:`none`,padding:`13px 20px`,fontSize:`14px`,lineHeight:`22px`},".Input:focus":{borderColor:`#1f8964`,boxShadow:`0 0 0 1px #1f8964`},".Input::placeholder":{color:`#6c757d`},".CheckboxInput":{borderColor:`#adb5bd`,borderRadius:`4px`},".CheckboxLabel":{fontSize:`12px`,fontWeight:`500`,lineHeight:`20px`}}}},Xe=class{constructor(){this.styled=new WeakSet,this.firstOn=new WeakSet,this.payLaterOff=new WeakMap,p(Ye),d(()=>this.mount())}mount(){let e=S();if(e===`contact`&&ve(),e!==`payment`)return;let t=document.querySelector(`[data-exp-columns] div[role="radiogroup"]`),n=t?.parentElement;if(!t||!n)return;m(n,`data-exp-pay-layout`),m(t,`data-exp-pay-methods`);let r=Array.from(t.children).filter(e=>e.querySelector(`:scope > button[role="radio"]`));r.forEach((e,t)=>{let n=e.querySelector(`:scope > button[role="radio"] span.text-sm.font-medium`),r=n?.textContent?.trim()??``,i=/credit|debit/i.test(r)?`card`:/later/i.test(r)?`paylater`:/paypal/i.test(r)?`paypal`:`other`;if(m(e,`data-exp-pay-option`,i),m(e,`data-exp-pay-index`,String(t)),m(e.querySelector(`[data-testid="collapsible-panel"] div.border-t`),`data-exp-pay-body`),i!==`card`)return;/credit\s*\/\s*debit card/i.test(r)&&v(n,`Credit or debit card`),g(e.querySelector(`img[alt="Apple Pay"]`)?.parentElement);let a=e.querySelector(`p[role="note"]`);a&&(m(a,`data-exp-pay-note`),v(y(`span`,`Payments processed by Stripe`,a),`Encrypted and powered by Stripe`))});let i=t.nextElementSibling;i&&!/Return to/.test(i.textContent??``)&&(m(i,`data-exp-pay-actions`),m(Array.from(i.children).find(e=>e.tagName===`BUTTON`&&/^Pay\b/.test(e.textContent?.trim()??``)),`data-exp-pay-button`)),m(Array.from(n.children).find(e=>/^Return to/.test(e.textContent?.trim()??``)),`data-exp-pay-back`),this.recommend(n,r.find(e=>e.getAttribute(`data-exp-pay-option`)===`paylater`)),m(y(`span`,`OR`,n)?.closest(`div.relative:has(> div.absolute)`),`data-exp-pay-divider`),this.stripe()}recommend(e,t){document.querySelector(`[data-testid="paypal-paylater-unavailable"]`)&&R(!1);let n=B(document.querySelector(`[data-testid="checkout-total"]`)?.textContent),r=!!t&&L()===!0&&ye(n),i=t?.querySelector(`:scope > button[role="radio"]`)?.getAttribute(`aria-checked`)===`true`;this.payLaterOff.has(e)||this.payLaterOff.set(e,L()===!1&&!i),this.payLaterOff.get(e)===!0&&!i?g(t):h(t,`data-exp-hide`);let a=t?.querySelector(`:scope > .exp-paylater`);if(!r){this.firstOn.has(e)||h(e,`data-exp-paylater-first`),h(t,`data-exp-recommended`),a?.remove();return}this.firstOn.add(e),m(e,`data-exp-paylater-first`),m(t,`data-exp-recommended`);let o=t.querySelector(`:scope > button[role="radio"]`);if(!a&&o){let e=b(`<div class="exp-paylater">
+`,qt={locale:`en-GB`,fonts:[{cssSrc:`https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap`}],appearance:{theme:`stripe`,variables:{fontFamily:`Archivo, system-ui, sans-serif`,fontSizeBase:`14px`,colorText:`#212529`,colorTextPlaceholder:`#6c757d`,colorPrimary:`#1f8964`,colorBackground:`#ffffff`,borderRadius:`4px`,spacingGridRow:`12px`,spacingGridColumn:`12px`},rules:{".Label":{fontSize:`14px`,fontWeight:`500`,lineHeight:`24px`,color:`#212529`,marginBottom:`8px`},".Input":{border:`1px solid #ced4da`,boxShadow:`none`,padding:`13px 20px`,fontSize:`14px`,lineHeight:`22px`},".Input:focus":{borderColor:`#1f8964`,boxShadow:`0 0 0 1px #1f8964`},".Input::placeholder":{color:`#6c757d`},".CheckboxInput":{borderColor:`#adb5bd`,borderRadius:`4px`},".CheckboxLabel":{fontSize:`12px`,fontWeight:`500`,lineHeight:`20px`}}}},Jt=class{constructor(){this.styled=new WeakSet,this.firstOn=new WeakSet,this.payLaterOff=new WeakMap,p(Kt),d(()=>this.mount())}mount(){let e=w();if(e===`contact`&&ct(),e!==`payment`)return;let t=document.querySelector(`[data-exp-columns] div[role="radiogroup"]`),n=t?.parentElement;if(!t||!n)return;m(n,`data-exp-pay-layout`),m(t,`data-exp-pay-methods`);let r=Array.from(t.children).filter(e=>e.querySelector(`:scope > button[role="radio"]`));r.forEach((e,t)=>{let n=e.querySelector(`:scope > button[role="radio"] span.text-sm.font-medium`),r=n?.textContent?.trim()??``,i=/credit|debit/i.test(r)?`card`:/later/i.test(r)?`paylater`:/paypal/i.test(r)?`paypal`:`other`;if(m(e,`data-exp-pay-option`,i),m(e,`data-exp-pay-index`,String(t)),m(e.querySelector(`[data-testid="collapsible-panel"] div.border-t`),`data-exp-pay-body`),i!==`card`)return;/credit\s*\/\s*debit card/i.test(r)&&v(n,`Credit or debit card`),g(e.querySelector(`img[alt="Apple Pay"]`)?.parentElement);let a=e.querySelector(`p[role="note"]`);a&&(m(a,`data-exp-pay-note`),v(y(`span`,`Payments processed by Stripe`,a),`Encrypted and powered by Stripe`))});let i=t.nextElementSibling;i&&!/Return to/.test(i.textContent??``)&&(m(i,`data-exp-pay-actions`),m(Array.from(i.children).find(e=>e.tagName===`BUTTON`&&/^Pay\b/.test(e.textContent?.trim()??``)),`data-exp-pay-button`)),m(Array.from(n.children).find(e=>/^Return to/.test(e.textContent?.trim()??``)),`data-exp-pay-back`),this.recommend(n,r.find(e=>e.getAttribute(`data-exp-pay-option`)===`paylater`)),m(y(`span`,`OR`,n)?.closest(`div.relative:has(> div.absolute)`),`data-exp-pay-divider`),this.stripe()}recommend(e,t){document.querySelector(`[data-testid="paypal-paylater-unavailable"]`)&&ot(!1);let n=X(document.querySelector(`[data-testid="checkout-total"]`)?.textContent),r=!!t&&Y()===!0&&lt(n),i=t?.querySelector(`:scope > button[role="radio"]`)?.getAttribute(`aria-checked`)===`true`;this.payLaterOff.has(e)||this.payLaterOff.set(e,Y()===!1&&!i),this.payLaterOff.get(e)===!0&&!i?g(t):h(t,`data-exp-hide`);let a=t?.querySelector(`:scope > .exp-paylater`);if(!r){this.firstOn.has(e)||h(e,`data-exp-paylater-first`),h(t,`data-exp-recommended`),a?.remove();return}this.firstOn.add(e),m(e,`data-exp-paylater-first`),m(t,`data-exp-recommended`);let o=t.querySelector(`:scope > button[role="radio"]`);if(!a&&o){let e=b(`<div class="exp-paylater">
           <p class="exp-paylater__text">Flexible payment options available for eligible purchases.</p>
-          <a class="exp-paylater__more" href="${Ze}" target="_blank" rel="noopener noreferrer">Learn more</a>
-        </div>`);e.addEventListener(`click`,e=>{if(e.target.closest(`.exp-paylater__more`)){E(`paylater_more`,`Learn more`,`Payment`);return}o.click()}),o.after(e)}O(t,`paylater_view`,`Buy now pay later recommended`,`Payment`)}stripe(){let e=document.querySelector(`iframe[title="Secure payment input frame"]`)?.closest(`.__PrivateStripeElement`),t=e&&V(e);if(!t||this.styled.has(t))return;this.styled.add(t);let n=t.update.bind(t);t.update=e=>n({...e,...$}),n($)}},Ze=`https://www.paypal.com/uk/digital-wallet/ways-to-pay/buy-now-pay-later`;t({name:`Cart & Checkout Alt 6`,dev:`OS`}),n(`exp_checkout`),new class{constructor(){if(!document.documentElement.dataset.expAlt6){document.documentElement.dataset.expAlt6=`1`,C(),p(a),te(()=>{C(),f()});for(let e of[`input`,`change`,`click`])document.addEventListener(e,()=>setTimeout(f,50),!0);new ie,new oe,new Se,new ke,new je,new Re,new Ke,new Xe}}}})();
+          <a class="exp-paylater__more" href="${Yt}" target="_blank" rel="noopener noreferrer">Learn more</a>
+        </div>`);e.addEventListener(`click`,e=>{if(e.target.closest(`.exp-paylater__more`)){L(`paylater_more`,`Learn more`,`Payment`);return}o.click()}),o.after(e)}z(t,`paylater_view`,`Buy now pay later recommended`,`Payment`)}stripe(){let e=document.querySelector(`iframe[title="Secure payment input frame"]`)?.closest(`.__PrivateStripeElement`),t=e&&mt(e);if(!t||this.styled.has(t))return;this.styled.add(t);let n=t.update.bind(t);t.update=e=>n({...e,...qt}),n(qt)}},Yt=`https://www.paypal.com/uk/digital-wallet/ways-to-pay/buy-now-pay-later`;t({name:`Cart & Checkout Alt 6`,dev:`OS`}),n(`exp_checkout`),new class{constructor(){if(!document.documentElement.dataset.expAlt6){document.documentElement.dataset.expAlt6=`1`,he(),te(),p(a),ne(()=>{te(),f()});for(let e of[`input`,`change`,`click`])document.addEventListener(e,()=>setTimeout(f,50),!0);new De,new ke,new ft,new Et,new At,new Rt,new Gt,new Jt}}}})();
