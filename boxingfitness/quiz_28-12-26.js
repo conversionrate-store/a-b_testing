@@ -938,11 +938,11 @@
 	}
 	//#endregion
 	//#region src/boxingfitness/quiz/index.ts
-	var Z = "boxingfitness_quiz", be = 220, Q = 350, $ = [
+	var Z = "boxingfitness_quiz", be = 220, Q = 350, xe = 1.3, $ = [
 		"#__nuxt",
 		"#teleports",
 		"#crs_survey"
-	], xe = [
+	], Se = [
 		"text",
 		"email",
 		"tel"
@@ -984,7 +984,7 @@
 		}
 		isOrdering() {
 			try {
-				let e = [...document.querySelectorAll(xe)];
+				let e = [...document.querySelectorAll(Se)];
 				return e.some((e) => e === document.activeElement) ? !0 : e.some((e) => e.value !== "" && e.matches(":user-valid, :user-invalid"));
 			} catch {
 				return !1;
@@ -993,8 +993,14 @@
 		cover() {
 			this.styleTag = document.createElement("style"), this.styleTag.className = "crs_bf-quiz", this.styleTag.textContent = e, this.root = document.createElement("div"), this.root.className = "bf-quiz", this.root.setAttribute("data-clarity-mask", "true"), document.head.append(this.styleTag), document.documentElement.append(this.root), window.addEventListener("click", this.handleClick, !0);
 			let t = document.documentElement.style;
-			this.pageOverflow = [t.getPropertyValue("overflow"), t.getPropertyPriority("overflow")], t.setProperty("overflow", "hidden", "important"), this.pauseMedia(document);
+			this.pageOverflow = [t.getPropertyValue("overflow"), t.getPropertyPriority("overflow")], t.setProperty("overflow", "hidden", "important"), window.visualViewport?.addEventListener("resize", this.fitPinched), window.visualViewport?.addEventListener("scroll", this.fitPinched), this.fitPinched(), this.pauseMedia(document);
 		}
+		fitPinched = () => {
+			let e = window.visualViewport;
+			if (!this.root || !e) return;
+			let t = e.scale > 1 && e.scale <= xe && window.matchMedia("(min-width: 900px)").matches;
+			this.root.style.transformOrigin = "0 0", this.root.style.transform = t ? `translate(${e.offsetLeft}px, ${e.offsetTop}px) scale(${1 / e.scale})` : "";
+		};
 		pauseMedia(e) {
 			try {
 				e.querySelectorAll("*").forEach((e) => {
@@ -1103,7 +1109,7 @@
 			} catch {}
 		}
 		close() {
-			this.closed = !0, window.removeEventListener("click", this.handleClick, !0), this.sizes?.disconnect(), this.root?.remove(), this.styleTag?.remove(), this.inertElements.forEach((e) => e.inert = !1), this.inertElements = [], this.pageOverflow && document.documentElement.style.setProperty("overflow", ...this.pageOverflow), this.root = this.styleTag = this.pageOverflow = this.scrollBar = this.sizes = null;
+			this.closed = !0, window.removeEventListener("click", this.handleClick, !0), window.visualViewport?.removeEventListener("resize", this.fitPinched), window.visualViewport?.removeEventListener("scroll", this.fitPinched), this.sizes?.disconnect(), this.root?.remove(), this.styleTag?.remove(), this.inertElements.forEach((e) => e.inert = !1), this.inertElements = [], this.pageOverflow && document.documentElement.style.setProperty("overflow", ...this.pageOverflow), this.root = this.styleTag = this.pageOverflow = this.scrollBar = this.sizes = null;
 		}
 		fail(e) {
 			this.close(), t(`${Z}_error`, e instanceof Error ? e.message : String(e), "error", Z);
